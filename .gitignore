@@ -1,0 +1,20 @@
+# wp-content/.gitignore — ignoruj wszystko…
+/*
+# …poza motywem, pluginami zespołu i dokumentacją
+!.gitignore
+!/README.md
+!/sprawozdanie/
+!/themes/
+/themes/*
+!/themes/bajtownia/
+!/plugins/
+/plugins/*
+!/plugins/bajtownia-sheets/
+!/plugins/bajtownia-ai/
+# nigdy nie commitujemy
+*.log
+node_modules/
+vendor/
+*.json.key
+credentials*.json
+.env
