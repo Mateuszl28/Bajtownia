@@ -1,0 +1,1 @@
+<?php // Cisza jest złotem.
