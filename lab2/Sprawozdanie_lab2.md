@@ -74,7 +74,7 @@ Każde wywołanie usunięto na chwilę z motywu i sprawdzono stronę główną j
 | Bez `wp_head()` | brak | brak | brak |
 | Bez `wp_footer()` | jest | jest | brak |
 
-**Bez `wp_head()`** strona traci tytuł i cały wygląd. Znika też `main.js`, choć jest ładowany w stopce: `wp_head()` uruchamia akcję `wp_enqueue_scripts`, w której motyw dodaje oba pliki.
+**Bez `wp_head()`** strona traci tytuł i cały wygląd. Znika też `main.js`, choć jest ładowany w stopce: `wp_head()` uruchamia akcję `wp_enqueue_scripts`, w której motyw dodaje oba pliki. W `debug.log` pojawia się przy tym komunikat „Deprecated” o funkcji `the_block_template_skip_link`, którą WordPress normalnie wyłącza w trakcie `wp_head()`.
 
 ![Strona bez wp_head()](zrzuty/lab2_bez_wp_head.png)
 
@@ -107,4 +107,4 @@ Pomarańczowa przerywana ramka oznacza elementy strony głównej, które klient 
 
 ## 5. Wnioski
 
-Nazwa pliku decyduje o tym, który widok obsłuży szablon, a `index.php` zabezpiecza pozostałe przypadki. Doświadczenia z rozdziału 3 pokazują, że `wp_head()`, `wp_footer()` i `wp_reset_postdata()` są konieczne, choć ich brak nie powoduje błędu PHP. Następny krok to pola i bloki ACF w miejscach zaznaczonych na makiecie.
+Nazwa pliku decyduje o tym, który widok obsłuży szablon, a `index.php` zabezpiecza pozostałe przypadki. Doświadczenia z rozdziału 3 pokazują, że `wp_head()`, `wp_footer()` i `wp_reset_postdata()` są konieczne, choć ich brak nie zatrzymuje strony błędem krytycznym. Następny krok to pola i bloki ACF w miejscach zaznaczonych na makiecie.
