@@ -9,6 +9,6 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'BAJTOWNIA_VERSION', wp_get_theme( 'bajtownia' )->get( 'Version' ) );
 
-foreach ( array( 'setup', 'assets', 'template-tags' ) as $bajtownia_module ) {
+foreach ( array( 'setup', 'assets', 'widgets', 'filters', 'template-tags' ) as $bajtownia_module ) {
 	require_once get_theme_file_path( "inc/{$bajtownia_module}.php" );
 }
