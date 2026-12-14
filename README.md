@@ -4,10 +4,12 @@ Sklep internetowy ze sprzętem i akcesoriami komputerowymi: autorski motyw WordP
 
 | Katalog | Zawartość |
 |---|---|
-| `themes/bajtownia/` | motyw napisany od zera (PHP, CSS, JS) |
-| `plugins/bajtownia-sheets/` | integracja z Arkuszami Google (szkielet) |
-| `plugins/bajtownia-ai/` | generator opisów i asystent zakupowy (szkielet) |
-| `sprawozdanie/` | sprawozdania w PDF, ich źródła i zrzuty ekranu |
+| `lab1/`, `lab2/`, … | osobny folder na każde zajęcia: sprawozdanie PDF, zrzuty i `kod/`, czyli stan motywu i pluginów po tych zajęciach |
+| `themes/bajtownia/` | aktualna wersja motywu, używana przez stronę (PHP, CSS, JS) |
+| `plugins/bajtownia-sheets/` | aktualna wersja integracji z Arkuszami Google (szkielet) |
+| `plugins/bajtownia-ai/` | aktualna wersja generatora opisów i asystenta zakupowego (szkielet) |
+
+Pracujemy w `themes/` i `plugins/`. Kopii w `labN/kod/` nie edytujemy.
 
 ## Uruchomienie u siebie
 

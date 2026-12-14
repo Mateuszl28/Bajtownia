@@ -1,9 +1,9 @@
 # wp-content/.gitignore — ignoruj wszystko…
 /*
-# …poza motywem, pluginami zespołu i dokumentacją
+# …poza motywem, pluginami zespołu i folderami zajęć
 !.gitignore
 !/README.md
-!/sprawozdanie/
+!/lab*/
 !/themes/
 /themes/*
 !/themes/bajtownia/
