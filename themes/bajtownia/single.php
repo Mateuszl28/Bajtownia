@@ -1,6 +1,6 @@
 <?php
 /**
- * Pojedynczy wpis.
+ * Pojedynczy wpis: data, autor, kategorie i pełna treść.
  *
  * @package Bajtownia
  */
@@ -13,8 +13,10 @@ while ( have_posts() ) :
 	the_post();
 	?>
 	<article id="post-<?php the_ID(); ?>" <?php post_class( 'container' ); ?>>
-		<h1 class="page-title"><?php echo esc_html( get_the_title() ); ?></h1>
-		<?php bajtownia_posted_on(); ?>
+		<header>
+			<h1 class="page-title"><?php echo esc_html( get_the_title() ); ?></h1>
+			<?php bajtownia_entry_meta(); ?>
+		</header>
 		<?php the_post_thumbnail( 'large' ); ?>
 		<div class="entry-content">
 			<?php
@@ -22,6 +24,14 @@ while ( have_posts() ) :
 			wp_link_pages();
 			?>
 		</div>
+		<?php
+		the_post_navigation(
+			array(
+				'prev_text' => esc_html__( 'Poprzedni:', 'bajtownia' ) . ' %title',
+				'next_text' => esc_html__( 'Następny:', 'bajtownia' ) . ' %title',
+			)
+		);
+		?>
 	</article>
 	<?php
 endwhile;

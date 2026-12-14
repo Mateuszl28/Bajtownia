@@ -33,3 +33,24 @@ function bajtownia_posted_on(): void {
 		esc_html( get_the_date() )
 	);
 }
+
+/**
+ * Wyświetla datę, autora i kategorie wpisu.
+ */
+function bajtownia_entry_meta(): void {
+	echo '<p class="entry-meta">';
+	bajtownia_posted_on();
+
+	printf(
+		'<span>%1$s <a href="%2$s">%3$s</a></span>',
+		esc_html__( 'Autor:', 'bajtownia' ),
+		esc_url( get_author_posts_url( (int) get_the_author_meta( 'ID' ) ) ),
+		esc_html( get_the_author() )
+	);
+
+	$categories = get_the_category_list( ', ' );
+	if ( $categories ) {
+		printf( '<span>%1$s %2$s</span>', esc_html__( 'Kategorie:', 'bajtownia' ), wp_kses_post( $categories ) );
+	}
+	echo '</p>';
+}
