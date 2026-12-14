@@ -1,8 +1,8 @@
 <?php
 /**
- * Strona główna: nagłówek sklepu i treść strony ustawionej jako główna.
+ * Strona główna: nagłówek sklepu, treść strony ustawionej jako główna i 3 ostatnie wpisy.
  *
- * Od zajęć 2 sekcje powstają z bloków ACF dodawanych w edytorze.
+ * Od kolejnych zajęć sekcje powstają z bloków ACF dodawanych w edytorze.
  *
  * @package Bajtownia
  */
@@ -27,5 +27,32 @@ while ( have_posts() ) :
 	</div>
 	<?php
 endwhile;
+
+// Główne zapytanie dotyczy samej strony głównej, więc wpisy pobieramy osobno.
+$bajtownia_latest = new WP_Query(
+	array(
+		'post_type'           => 'post',
+		'posts_per_page'      => 3,
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true, // Bez stronicowania nie trzeba liczyć wszystkich wpisów.
+	)
+);
+
+if ( $bajtownia_latest->have_posts() ) :
+	?>
+	<section class="container latest" aria-labelledby="latest-title">
+		<h2 id="latest-title"><?php esc_html_e( 'Z bloga', 'bajtownia' ); ?></h2>
+		<div class="card-grid">
+			<?php
+			while ( $bajtownia_latest->have_posts() ) {
+				$bajtownia_latest->the_post();
+				get_template_part( 'template-parts/content', get_post_type() );
+			}
+			wp_reset_postdata(); // Przywraca globalny $post strony głównej.
+			?>
+		</div>
+	</section>
+	<?php
+endif;
 
 get_footer();
