@@ -7,9 +7,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$bajtownia_rating  = min( 5, max( 1, (int) get_field( 'rating' ) ) );
-$bajtownia_city    = get_field( 'city' );
-$bajtownia_product = get_field( 'product' );
+// ID wpisu jest konieczne: w bloku get_field() bez ID czyta pola bloku, a nie opinii.
+$bajtownia_rating  = min( 5, max( 1, (int) get_field( 'rating', get_the_ID() ) ) );
+$bajtownia_city    = get_field( 'city', get_the_ID() );
+$bajtownia_product = get_field( 'product', get_the_ID() );
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'card review' ); ?>>
 	<p class="review__stars" role="img" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: ocena. */ __( 'Ocena %d z 5', 'bajtownia' ), $bajtownia_rating ) ); ?>">
