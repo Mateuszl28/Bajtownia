@@ -1,0 +1,60 @@
+{
+    "key": "group_bjt_blok_wpisy",
+    "title": "Blok: Ostatnie wpisy",
+    "fields": [
+        {
+            "key": "field_bjt_wpisy_heading",
+            "label": "Nagłówek",
+            "name": "heading",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "parent": "group_bjt_blok_wpisy"
+        },
+        {
+            "key": "field_bjt_wpisy_count",
+            "label": "Liczba wpisów",
+            "name": "count",
+            "aria_label": "",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 1,
+            "max": 12,
+            "default_value": 3,
+            "parent": "group_bjt_blok_wpisy"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/wpisy"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Najnowsze wpisy z bloga.",
+    "show_in_rest": 0,
+    "modified": 1765800000
+}

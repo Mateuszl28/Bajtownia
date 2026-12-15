@@ -1,0 +1,13 @@
+.reviews__track {
+	display: grid;
+	grid-auto-columns: min(85%, 22rem);
+	grid-auto-flow: column;
+	gap: 1.5rem;
+	padding-bottom: 1rem;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+}
+
+.reviews__track > * {
+	scroll-snap-align: start;
+}

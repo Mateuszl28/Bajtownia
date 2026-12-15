@@ -1,0 +1,60 @@
+{
+    "key": "group_bjt_blok_opinie",
+    "title": "Blok: Opinie klientów",
+    "fields": [
+        {
+            "key": "field_bjt_opinie_heading",
+            "label": "Nagłówek",
+            "name": "heading",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "parent": "group_bjt_blok_opinie"
+        },
+        {
+            "key": "field_bjt_opinie_count",
+            "label": "Liczba opinii",
+            "name": "count",
+            "aria_label": "",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 1,
+            "max": 12,
+            "default_value": 3,
+            "parent": "group_bjt_blok_opinie"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/opinie"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Najnowsze wpisy z typu treści Opinie.",
+    "show_in_rest": 0,
+    "modified": 1765800000
+}
