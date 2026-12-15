@@ -3,6 +3,7 @@
 # …poza motywem, pluginami zespołu i folderami zajęć
 !.gitignore
 !/README.md
+!/Sprawozdanie_*
 !/lab*/
 !/themes/
 /themes/*
