@@ -1,6 +1,6 @@
 # Sprawozdanie: sklep internetowy Bajtownia, zajęcia 1–5
 
-**Autor:** Mateusz Łagocki
+**Autorzy:** Mateusz Łagocki, Yaroslav Pankevych
 **Projekt:** sklep internetowy **Bajtownia** (branża IT: sprzęt i akcesoria komputerowe)
 **Repozytorium:** https://github.com/Mateuszl28/Bajtownia (foldery `lab1`–`lab5`, `appdb/etap3` i `appdb/etap4`, tagi `lab1`–`lab5` i `appdb-etap3`)
 **Środowisko:** LocalWP, WordPress 7.2, PHP 8.2.29, nginx 1.26.1, MySQL 8.4.0, Secure Custom Fields 6.9.11, WooCommerce 11.3.2
