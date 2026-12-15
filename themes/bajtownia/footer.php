@@ -10,6 +10,8 @@ defined( 'ABSPATH' ) || exit;
 </main>
 
 <footer class="site-footer">
+	<?php get_template_part( 'template-parts/footer', 'contact' ); ?>
+
 	<?php if ( is_active_sidebar( 'footer-1' ) ) : ?>
 		<div class="container site-footer__widgets">
 			<?php dynamic_sidebar( 'footer-1' ); ?>

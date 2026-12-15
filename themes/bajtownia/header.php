@@ -18,6 +18,11 @@ defined( 'ABSPATH' ) || exit;
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main"><?php esc_html_e( 'Przejdź do treści', 'bajtownia' ); ?></a>
 
+<?php $bajtownia_promo = bajtownia_option( 'promo' ); ?>
+<?php if ( $bajtownia_promo ) : ?>
+	<p class="promo-bar"><?php echo esc_html( $bajtownia_promo ); ?></p>
+<?php endif; ?>
+
 <header class="site-header">
 	<div class="container site-header__inner">
 		<?php bajtownia_branding(); ?>
