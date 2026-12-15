@@ -1,0 +1,139 @@
+{
+    "key": "group_bjt_ustawienia",
+    "title": "Ustawienia sklepu",
+    "fields": [
+        {
+            "key": "field_bjt_ust_promo",
+            "label": "Pasek promocji",
+            "name": "promo",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "Puste pole ukrywa pasek.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "parent": "group_bjt_ustawienia"
+        },
+        {
+            "key": "field_bjt_ust_phone",
+            "label": "Telefon",
+            "name": "phone",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "parent": "group_bjt_ustawienia"
+        },
+        {
+            "key": "field_bjt_ust_email",
+            "label": "E-mail",
+            "name": "email",
+            "aria_label": "",
+            "type": "email",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "parent": "group_bjt_ustawienia"
+        },
+        {
+            "key": "field_bjt_ust_address",
+            "label": "Adres",
+            "name": "address",
+            "aria_label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 3,
+            "new_lines": "",
+            "parent": "group_bjt_ustawienia"
+        },
+        {
+            "key": "field_bjt_ust_facebook",
+            "label": "Facebook",
+            "name": "facebook",
+            "aria_label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "parent": "group_bjt_ustawienia"
+        },
+        {
+            "key": "field_bjt_ust_instagram",
+            "label": "Instagram",
+            "name": "instagram",
+            "aria_label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "parent": "group_bjt_ustawienia"
+        },
+        {
+            "key": "field_bjt_ust_youtube",
+            "label": "YouTube",
+            "name": "youtube",
+            "aria_label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "parent": "group_bjt_ustawienia"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "ustawienia-sklepu"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Dane widoczne na każdej stronie.",
+    "show_in_rest": 0,
+    "modified": 1765800000
+}

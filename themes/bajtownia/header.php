@@ -44,6 +44,10 @@ defined( 'ABSPATH' ) || exit;
 				?>
 			</nav>
 		<?php endif; ?>
+
+		<?php if ( function_exists( 'bajtownia_cart_link' ) ) : ?>
+			<?php bajtownia_cart_link(); ?>
+		<?php endif; ?>
 	</div>
 </header>
 

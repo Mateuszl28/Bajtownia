@@ -1,0 +1,29 @@
+.hero {
+	padding-block: clamp(3rem, 8vw, 6rem);
+	background: var(--color-ink);
+	color: #d5dcea;
+}
+
+.hero__inner {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+	align-items: center;
+	gap: 2.5rem;
+}
+
+.hero__title {
+	margin: 0 0 1rem;
+	color: #fff;
+	font-size: clamp(2.25rem, 6vw, 4rem);
+	letter-spacing: -0.02em;
+}
+
+.hero__lead {
+	margin: 0 0 2rem;
+	font-size: 1.2rem;
+}
+
+.hero__image {
+	width: 100%;
+	border-radius: var(--radius);
+}

@@ -1,0 +1,77 @@
+{
+    "key": "group_bjt_opinia",
+    "title": "Opinia: szczegóły",
+    "fields": [
+        {
+            "key": "field_bjt_opinia_rating",
+            "label": "Ocena",
+            "name": "rating",
+            "aria_label": "",
+            "type": "number",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "default_value": 5,
+            "parent": "group_bjt_opinia"
+        },
+        {
+            "key": "field_bjt_opinia_city",
+            "label": "Miasto",
+            "name": "city",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "parent": "group_bjt_opinia"
+        },
+        {
+            "key": "field_bjt_opinia_product",
+            "label": "Kupiony produkt",
+            "name": "product",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "parent": "group_bjt_opinia"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "opinia"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Pola typu treści Opinia. Tytuł to imię klienta, treść to opinia.",
+    "show_in_rest": 0,
+    "modified": 1765800000
+}

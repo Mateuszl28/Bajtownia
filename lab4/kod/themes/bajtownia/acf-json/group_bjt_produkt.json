@@ -1,0 +1,142 @@
+{
+    "key": "group_bjt_produkt",
+    "title": "Produkt — dodatkowe",
+    "fields": [
+        {
+            "key": "field_bjt_produkt_producent",
+            "label": "Producent",
+            "name": "producent",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_bjt_produkt_gwarancja",
+            "label": "Gwarancja (miesiące)",
+            "name": "gwarancja",
+            "aria_label": "",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "min": 0,
+            "max": 120,
+            "step": 1,
+            "default_value": 24
+        },
+        {
+            "key": "field_bjt_produkt_czas",
+            "label": "Czas realizacji",
+            "name": "czas_realizacji",
+            "aria_label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "24 h": "24 h",
+                "2–3 dni robocze": "2–3 dni robocze",
+                "do 7 dni": "do 7 dni",
+                "na zamówienie": "na zamówienie"
+            },
+            "default_value": "24 h",
+            "return_format": "value",
+            "allow_null": 1,
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_bjt_produkt_spec",
+            "label": "Specyfikacja",
+            "name": "specyfikacja",
+            "aria_label": "",
+            "type": "repeater",
+            "instructions": "Parametry techniczne wyświetlane w zakładce pod produktem.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Dodaj parametr",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_bjt_produkt_spec_param",
+                    "label": "Parametr",
+                    "name": "parametr",
+                    "aria_label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_bjt_produkt_spec"
+                },
+                {
+                    "key": "field_bjt_produkt_spec_val",
+                    "label": "Wartość",
+                    "name": "wartosc",
+                    "aria_label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_bjt_produkt_spec"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "product"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Pola w zakładce „Specyfikacja i gwarancja” karty produktu.",
+    "show_in_rest": 0,
+    "modified": 1797355246
+}

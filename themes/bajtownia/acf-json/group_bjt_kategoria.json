@@ -1,0 +1,61 @@
+{
+    "key": "group_bjt_kategoria",
+    "title": "Kategoria produktu — baner",
+    "fields": [
+        {
+            "key": "field_bjt_kategoria_baner",
+            "label": "Baner",
+            "name": "baner",
+            "aria_label": "",
+            "type": "image",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "preview_size": "medium",
+            "min_width": 1200,
+            "mime_types": "jpg, jpeg, png, webp"
+        },
+        {
+            "key": "field_bjt_kategoria_tekst",
+            "label": "Tekst na banerze",
+            "name": "baner_tekst",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": 120
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "taxonomy",
+                "operator": "==",
+                "value": "product_cat"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Baner nad listą produktów kategorii.",
+    "show_in_rest": 0,
+    "modified": 1797355246
+}
