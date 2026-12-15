@@ -4,8 +4,7 @@ Sklep internetowy ze sprzętem i akcesoriami komputerowymi: autorski motyw WordP
 
 | Katalog | Zawartość |
 |---|---|
-| `Sprawozdanie_CMS_lab1-2.pdf` | wspólne sprawozdanie z zajęć 1 i 2 |
-| `lab3/Sprawozdanie_lab3.pdf` | sprawozdanie z zajęć 3 |
+| `Sprawozdanie_CMS_lab1-3.pdf` | wspólne sprawozdanie z zajęć 1–3 |
 | `lab1/`, `lab2/`, … | osobny folder na każde zajęcia: zrzuty, makiety i `kod/`, czyli stan motywu i pluginów po tych zajęciach |
 | `themes/bajtownia/` | aktualna wersja motywu, używana przez stronę (PHP, CSS, JS) |
 | `plugins/bajtownia-sheets/` | aktualna wersja integracji z Arkuszami Google (szkielet) |
