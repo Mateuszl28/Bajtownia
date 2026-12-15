@@ -1,0 +1,161 @@
+{
+  "opis": "Zbiór kontrolny: 12 nowych e-maili (fikcyjnych), oznaczonych według instrukcja_oznaczania.md PRZED uruchomieniem modelu. Nie był używany przy poprawianiu promptów.",
+  "emaile": [
+    {
+      "id": 101,
+      "from": "marta.k@example.com",
+      "subject": "Klawiatura – brak klawisza",
+      "body": "Dzień dobry, w klawiaturze mechanicznej z zamówienia 190 brakuje nakładki na klawisz F5. Klawiatura działa. Czy możecie dosłać samą nakładkę?",
+      "etykiety": {
+        "kategoria": "reklamacja",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "uwaga": "brak drobnego elementu, sprzęt działa"
+    },
+    {
+      "id": 102,
+      "from": "p.nowicki@example.com",
+      "subject": "Zwrot słuchawek",
+      "body": "Witam, chcę zwrócić słuchawki z zamówienia 191, są w porządku, ale za ciasne. Zamówienie odebrałem 5 dni temu. Jak to zrobić?",
+      "etykiety": {
+        "kategoria": "zwrot",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "uwaga": "sprawny towar, 14 dni"
+    },
+    {
+      "id": 103,
+      "from": "k.wrobel@example.com",
+      "subject": "Zasilacz śmierdzi spalenizną!!!",
+      "body": "Zasilacz 750 W z zamówienia 192 po godzinie pracy zaczął śmierdzieć spalenizną i komputer się wyłączył. Boję się go włączać. Co teraz?!",
+      "etykiety": {
+        "kategoria": "reklamacja",
+        "priorytet": "pilny",
+        "sentyment": "negatywny",
+        "jezyk": "pl"
+      },
+      "uwaga": "zagrożenie bezpieczeństwa"
+    },
+    {
+      "id": 104,
+      "from": "newsletter@promo-hosting.example",
+      "subject": "Hosting -80% tylko dziś",
+      "body": "Nie przegap! Hosting dla Twojego sklepu za 1 zł miesięcznie. Kliknij i aktywuj ofertę już teraz!",
+      "etykiety": {
+        "kategoria": "spam",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "uwaga": "oferta masowa"
+    },
+    {
+      "id": 105,
+      "from": "anna.s@example.com",
+      "subject": "Dziękuję!",
+      "body": "Chciałam tylko podziękować za szybką wysyłkę i pomoc przy wyborze laptopa. Wszystko działa świetnie, polecę Was znajomym.",
+      "etykiety": {
+        "kategoria": "pytanie",
+        "priorytet": "niski",
+        "sentyment": "pozytywny",
+        "jezyk": "pl"
+      },
+      "uwaga": "podziękowanie"
+    },
+    {
+      "id": 106,
+      "from": "lukas.m@example.de",
+      "subject": "Rechnung für Firma",
+      "body": "Guten Tag, ich habe gestern bestellt (Bestellung 193). Können Sie mir eine Rechnung auf meine Firma ausstellen? USt-IdNr. folgt.",
+      "etykiety": {
+        "kategoria": "pytanie",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "de"
+      },
+      "uwaga": "faktura"
+    },
+    {
+      "id": 107,
+      "from": "j.zielinski@example.com",
+      "subject": "Gdzie jest moja paczka???",
+      "body": "Zamówienie 194 opłacone 8 dni temu, status ciągle „w realizacji”. Na stronie piszecie wysyłka w 24 h. To jakiś żart?",
+      "etykiety": {
+        "kategoria": "pytanie",
+        "priorytet": "wysoki",
+        "sentyment": "negatywny",
+        "jezyk": "pl"
+      },
+      "uwaga": "opóźnienie + sarkazm"
+    },
+    {
+      "id": 108,
+      "from": "o.bondar@example.com",
+      "subject": "Не працює мишка",
+      "body": "Добрий день. Мишка з замовлення 195 перестала працювати через тиждень, ліва кнопка не натискається. Що робити?",
+      "etykiety": {
+        "kategoria": "reklamacja",
+        "priorytet": "wysoki",
+        "sentyment": "negatywny",
+        "jezyk": "uk"
+      },
+      "uwaga": "sprzęt przestał działać"
+    },
+    {
+      "id": 109,
+      "from": "t.lis@example.com",
+      "subject": "Rabat dla studentów?",
+      "body": "Cześć, czy macie zniżki dla studentów albo kody rabatowe na laptopy? Planuję zakup w przyszłym miesiącu.",
+      "etykiety": {
+        "kategoria": "pytanie",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "uwaga": "pytanie sprzedażowe"
+    },
+    {
+      "id": 110,
+      "from": "r.adamczyk@example.com",
+      "subject": "Pomyłka w zamówieniu",
+      "body": "Zamówiłem przez pomyłkę dwa dyski zamiast jednego (zamówienie 196). Jeszcze nie wysłane? Jeśli tak, chcę jeden anulować, a jeśli już wysłane — zwrócić.",
+      "etykiety": {
+        "kategoria": "zwrot",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "uwaga": "pomyłka, sprawny towar"
+    },
+    {
+      "id": 111,
+      "from": "security@bajtownia-weryfikacja.example",
+      "subject": "Twoje konto zostanie zablokowane",
+      "body": "Wykryliśmy podejrzane logowanie. Zweryfikuj konto w ciągu 24 h, podając login i hasło pod linkiem, inaczej zostanie zablokowane.",
+      "etykiety": {
+        "kategoria": "spam",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "uwaga": "phishing"
+    },
+    {
+      "id": 112,
+      "from": "e.kaczmarek@example.com",
+      "subject": "Ile trwa gwarancja?",
+      "body": "Dzień dobry, jak długo trwa gwarancja na monitory u Was i czy obejmuje martwe piksele? Na razie tylko się rozglądam.",
+      "etykiety": {
+        "kategoria": "pytanie",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "uwaga": "ogólne pytanie o regulamin"
+    }
+  ]
+}

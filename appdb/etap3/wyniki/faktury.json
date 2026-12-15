@@ -1,0 +1,238 @@
+[
+    {
+        "plik": "1-poprawna.pdf",
+        "id": 184,
+        "dane": {
+            "numer": "FV\/2026\/12\/041",
+            "data_wystawienia": "2026-12-02",
+            "termin_platnosci": "2026-12-16",
+            "waluta": "PLN",
+            "sprzedawca": {
+                "nazwa": "Delta Komponenty sp. z o.o. (firma fikcyjna)",
+                "nip": "8971023456"
+            },
+            "nabywca": {
+                "nazwa": "Bajtownia sp. z o.o.",
+                "nip": "5260001246"
+            },
+            "numer_konta": "11 1020 3040 0000 1234 5678 9012",
+            "pozycje": [
+                {
+                    "nazwa": "Dysk SSD NVMe 1 TB, M.2 2280",
+                    "ilosc": 10,
+                    "cena_netto": 239,
+                    "stawka_vat": "23",
+                    "wartosc_netto": 2390,
+                    "wartosc_vat": 549.70000000000005,
+                    "wartosc_brutto": 2939.6999999999998
+                },
+                {
+                    "nazwa": "Pamięć DDR5 2×16 GB 6000 MHz",
+                    "ilosc": 5,
+                    "cena_netto": 329,
+                    "stawka_vat": "23",
+                    "wartosc_netto": 1645,
+                    "wartosc_vat": 378.35000000000002,
+                    "wartosc_brutto": 2023.3499999999999
+                },
+                {
+                    "nazwa": "Kabel DisplayPort 1.4, 2 m",
+                    "ilosc": 20,
+                    "cena_netto": 18.5,
+                    "stawka_vat": "23",
+                    "wartosc_netto": 370,
+                    "wartosc_vat": 85.099999999999994,
+                    "wartosc_brutto": 455.10000000000002
+                }
+            ],
+            "suma_netto": 4405,
+            "suma_vat": 1013.15,
+            "suma_brutto": 5418.1499999999996
+        },
+        "walidacja": [],
+        "meta": {
+            "model": "gemini-3.5-flash-lite",
+            "tokens": [
+                757,
+                626
+            ],
+            "seconds": 6.1399999999999997
+        }
+    },
+    {
+        "plik": "2-blad-sumy.pdf",
+        "id": 185,
+        "dane": {
+            "numer": "12\/2026\/KX",
+            "data_wystawienia": "2026-12-05",
+            "termin_platnosci": "2026-12-19",
+            "waluta": "PLN",
+            "sprzedawca": {
+                "nazwa": "Kabelmax s.c. (firma fikcyjna)",
+                "nip": "7251357909"
+            },
+            "nabywca": {
+                "nazwa": "Bajtownia sp. z o.o.",
+                "nip": "5260001246"
+            },
+            "numer_konta": "22 1140 2004 0000 3102 7654 3210",
+            "pozycje": [
+                {
+                    "nazwa": "Przedłużacz listwa 6 gniazd",
+                    "ilosc": 15,
+                    "cena_netto": 42,
+                    "stawka_vat": "23",
+                    "wartosc_netto": 630,
+                    "wartosc_vat": 144.90000000000001,
+                    "wartosc_brutto": 774.89999999999998
+                },
+                {
+                    "nazwa": "Kabel HDMI 2.1, 3 m",
+                    "ilosc": 30,
+                    "cena_netto": 24.899999999999999,
+                    "stawka_vat": "23",
+                    "wartosc_netto": 747,
+                    "wartosc_vat": 171.81,
+                    "wartosc_brutto": 918.80999999999995
+                }
+            ],
+            "suma_netto": 1377,
+            "suma_vat": 316.70999999999998,
+            "suma_brutto": 1793.71
+        },
+        "walidacja": [
+            [
+                "blad",
+                "Suma brutto pozycji 1 693,71 ≠ 1 793,71 na fakturze (różnica 100,00)."
+            ],
+            [
+                "blad",
+                "Razem: netto + VAT ≠ brutto."
+            ]
+        ],
+        "meta": {
+            "model": "gemini-3.5-flash-lite",
+            "tokens": [
+                757,
+                490
+            ],
+            "seconds": 5.3600000000000003
+        }
+    },
+    {
+        "plik": "3-zly-nip.pdf",
+        "id": 186,
+        "dane": {
+            "numer": "FA 2026\/0388",
+            "data_wystawienia": "2026-12-08",
+            "termin_platnosci": "2026-12-22",
+            "waluta": "PLN",
+            "sprzedawca": {
+                "nazwa": "Biuro Serwisowe Omega (firma fikcyjna)",
+                "nip": "5832104753"
+            },
+            "nabywca": {
+                "nazwa": "Bajtownia sp. z o.o.",
+                "nip": "5260001246"
+            },
+            "numer_konta": "33 1050 1764 1000 0090 3011 2244",
+            "pozycje": [
+                {
+                    "nazwa": "Usługa serwisowa: diagnostyka laptopów",
+                    "ilosc": 4,
+                    "cena_netto": 150,
+                    "stawka_vat": "23",
+                    "wartosc_netto": 600,
+                    "wartosc_vat": 138,
+                    "wartosc_brutto": 738
+                },
+                {
+                    "nazwa": "Książka: Naprawa sprzętu komputerowego",
+                    "ilosc": 2,
+                    "cena_netto": 89,
+                    "stawka_vat": "5",
+                    "wartosc_netto": 178,
+                    "wartosc_vat": 8.9000000000000004,
+                    "wartosc_brutto": 186.90000000000001
+                }
+            ],
+            "suma_netto": 778,
+            "suma_vat": 146.90000000000001,
+            "suma_brutto": 924.89999999999998
+        },
+        "walidacja": [
+            [
+                "blad",
+                "Niepoprawny NIP (sprzedawca): 5832104753 — zła suma kontrolna."
+            ]
+        ],
+        "meta": {
+            "model": "gemini-3.5-flash-lite",
+            "tokens": [
+                757,
+                482
+            ],
+            "seconds": 9.5500000000000007
+        }
+    },
+    {
+        "plik": "4-skan.pdf",
+        "id": 187,
+        "dane": {
+            "numer": "FV 77\/12\/2026",
+            "data_wystawienia": "2026-12-10",
+            "termin_platnosci": "2026-12-24",
+            "waluta": "PLN",
+            "sprzedawca": {
+                "nazwa": "Sigma Peryferia sp. z o.o. (firma fikcyjna)",
+                "nip": "6762450087"
+            },
+            "nabywca": {
+                "nazwa": "Bajtownia sp. z o.o.",
+                "nip": "5260001246"
+            },
+            "numer_konta": "44 1160 2202 0000 0004 5678 1122",
+            "pozycje": [
+                {
+                    "nazwa": "Mysz bezprzewodowa ergonomiczna",
+                    "ilosc": 12,
+                    "cena_netto": 79,
+                    "stawka_vat": "23",
+                    "wartosc_netto": 948,
+                    "wartosc_vat": 218.03999999999999,
+                    "wartosc_brutto": 1166.04
+                },
+                {
+                    "nazwa": "Klawiatura mechaniczna TKL",
+                    "ilosc": 6,
+                    "cena_netto": 189,
+                    "stawka_vat": "23",
+                    "wartosc_netto": 1134,
+                    "wartosc_vat": 260.81999999999999,
+                    "wartosc_brutto": 1394.8199999999999
+                },
+                {
+                    "nazwa": "Podkładka pod mysz XL",
+                    "ilosc": 12,
+                    "cena_netto": 29,
+                    "stawka_vat": "23",
+                    "wartosc_netto": 348,
+                    "wartosc_vat": 80.040000000000006,
+                    "wartosc_brutto": 428.04000000000002
+                }
+            ],
+            "suma_netto": 2430,
+            "suma_vat": 558.89999999999998,
+            "suma_brutto": 2988.9000000000001
+        },
+        "walidacja": [],
+        "meta": {
+            "model": "gemini-3.5-flash-lite",
+            "tokens": [
+                769,
+                600
+            ],
+            "seconds": 2.3199999999999998
+        }
+    }
+]

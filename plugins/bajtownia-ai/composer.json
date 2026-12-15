@@ -1,0 +1,11 @@
+{
+    "name": "bajtownia/bajtownia-ai",
+    "description": "Bajtownia AI: klasyfikacja e-maili, ekstrakcja faktur i szkice odpowiedzi (Gemini API).",
+    "type": "wordpress-plugin",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": { "Bajtownia\\AI\\": "src/" }
+    }
+}

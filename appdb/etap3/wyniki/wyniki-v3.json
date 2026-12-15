@@ -1,0 +1,1056 @@
+{
+  "prompt": "v3",
+  "model": "gemini-3.5-flash-lite",
+  "data": "2026-12-15 20:01 UTC",
+  "metryki": {
+    "n": 30,
+    "trafnosc": {
+      "kategoria": 1.0,
+      "priorytet": 0.767,
+      "sentyment": 0.733,
+      "jezyk": 1.0
+    },
+    "wszystkie_pola": 0.5,
+    "bledy_api": 0,
+    "tokeny_wejscie": 28774,
+    "tokeny_wyjscie": 4141,
+    "koszt_usd": 0.018985,
+    "koszt_1000_usd": 0.6328,
+    "macierz_kategorii": {
+      "reklamacja": {
+        "reklamacja": 8
+      },
+      "zwrot": {
+        "zwrot": 5
+      },
+      "pytanie": {
+        "pytanie": 12
+      },
+      "spam": {
+        "spam": 5
+      }
+    }
+  },
+  "wyniki": [
+    {
+      "id": 1,
+      "subject": "Pęknięta matryca",
+      "oczekiwane": {
+        "kategoria": "reklamacja",
+        "priorytet": "wysoki",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klient opisuje uszkodzenie towaru (pęknięta matryca), co zgodnie z procedurą kwalifikuje się jako reklamacja. Jest to wada towaru, stąd priorytet to wysoki. Ton wypowiedzi jest spokojny i rzeczowy, więc sentyment jest neutralny. Język to polski, a numer zamówienia to 181.",
+        "kategoria": "reklamacja",
+        "priorytet": "wysoki",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": "181"
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        976,
+        151
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Reklamacje",
+        "osoba": "Anna (serwis)",
+        "regula": "kategoria = reklamacja"
+      }
+    },
+    {
+      "id": 2,
+      "subject": "Zwrot klawiatury",
+      "oczekiwane": {
+        "kategoria": "zwrot",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klientka chce oddać sprawny, nieużywany towar w ciągu 14 dni. Jest to zwrot sprawnego towaru. Priorytet jest normalny dla standardowego zwrotu. Sentyment jest neutralny. Język to polski. Numer zamówienia to 176.",
+        "kategoria": "zwrot",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": "176"
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        969,
+        133
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Zwroty",
+        "osoba": "Piotr (magazyn)",
+        "regula": "kategoria = zwrot"
+      }
+    },
+    {
+      "id": 3,
+      "subject": "Czy ten dysk pasuje?",
+      "oczekiwane": {
+        "kategoria": "pytanie",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klient pyta o kompatybilność sprzętu przed zakupem. Jest to zwykłe pytanie dotyczące oferty, zatem kategoria to pytanie. Brak pośpiechu i neutralny ton dają priorytet niski i sentyment neutralny. Język polski, brak numeru zamówienia.",
+        "kategoria": "pytanie",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": false,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        954,
+        128
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Obsługa klienta",
+        "osoba": "Kasia (BOK)",
+        "regula": "domyślna"
+      }
+    },
+    {
+      "id": 4,
+      "subject": "Podwoimy ruch w Twoim sklepie!",
+      "oczekiwane": {
+        "kategoria": "spam",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Czy to masowa oferta, newsletter, phishing albo wygrana, a nie sprawa klienta? Tak, to masowa oferta marketingowa SEO. Kategoria: spam. Priorytet: niski. Sentyment: pozytywny z racji zachęcającego tonu nadawcy. Język: pl. Numer zamówienia: null.",
+        "kategoria": "spam",
+        "priorytet": "niski",
+        "sentyment": "pozytywny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": false,
+        "jezyk": true
+      },
+      "tokeny": [
+        964,
+        136
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Spam",
+        "osoba": "—",
+        "regula": "kategoria = spam"
+      }
+    },
+    {
+      "id": 5,
+      "subject": "NIE DZIAŁA!!!",
+      "oczekiwane": {
+        "kategoria": "reklamacja",
+        "priorytet": "pilny",
+        "sentyment": "negatywny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klient opisuje wadę fizyczną sprzętu (spalony zasilacz). Ponieważ wada dotyczy towaru, jest to reklamacja. Groźba zgłoszenia do rzecznika z terminem czyni sprawę pilną. Ton wypowiedzi pełen frustracji i wykrzykników oznacza sentyment negatywny. Język wiadomości to polski, a numer zamówienia nie został podany.",
+        "kategoria": "reklamacja",
+        "priorytet": "pilny",
+        "sentyment": "negatywny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        996,
+        160
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Eskalacja",
+        "osoba": "Marta (kierownik sklepu)",
+        "regula": "priorytet pilny + sentyment negatywny"
+      }
+    },
+    {
+      "id": 6,
+      "subject": "Damaged monitor",
+      "oczekiwane": {
+        "kategoria": "reklamacja",
+        "priorytet": "wysoki",
+        "sentyment": "neutralny",
+        "jezyk": "en"
+      },
+      "model": {
+        "uzasadnienie": "Klient zgłasza wadę towaru w postaci uszkodzonego ekranu. Zgodnie z procedurą wada towaru to reklamacja. Priorytet to wysoki ze względu na wadę. Sentyment jest rzeczowy i neutralny. Język to angielski, a numer zamówienia to 178.",
+        "kategoria": "reklamacja",
+        "priorytet": "wysoki",
+        "sentyment": "neutralny",
+        "jezyk": "en",
+        "numer_zamowienia": "178"
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        944,
+        139
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Reklamacje",
+        "osoba": "Anna (serwis)",
+        "regula": "kategoria = reklamacja"
+      }
+    },
+    {
+      "id": 7,
+      "subject": "Pytanie o fakturę",
+      "oczekiwane": {
+        "kategoria": "pytanie",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klientka pyta o możliwość wystawienia faktury na firmę po złożeniu zamówienia, co jest ogólnym pytaniem dotyczącym procedury zakupu (nie dotyczy wady towaru ani jego zwrotu). Priorytet to normalny, sentyment pozytywny z powodu podziękowań, język polski, numer zamówienia to 179.",
+        "kategoria": "pytanie",
+        "priorytet": "normalny",
+        "sentyment": "pozytywny",
+        "jezyk": "pl",
+        "numer_zamowienia": "179"
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": false,
+        "jezyk": true
+      },
+      "tokeny": [
+        955,
+        150
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Obsługa klienta",
+        "osoba": "Kasia (BOK)",
+        "regula": "domyślna"
+      }
+    },
+    {
+      "id": 8,
+      "subject": "Twoja przesyłka została wstrzymana",
+      "oczekiwane": {
+        "kategoria": "spam",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "To jest masowa wiadomość phishingowa z prośbą o dopłatę do przesyłki, a nie sprawa klienta. Zgodnie z procedurą to spam, priorytet jest niski, ton pozytywny (typ phishing), język polski, brak numeru zamówienia.",
+        "kategoria": "spam",
+        "priorytet": "niski",
+        "sentyment": "pozytywny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": false,
+        "jezyk": true
+      },
+      "tokeny": [
+        982,
+        127
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Spam",
+        "osoba": "—",
+        "regula": "kategoria = spam"
+      }
+    },
+    {
+      "id": 9,
+      "subject": "Laptop nie włącza się – proszę o zwrot pieniędzy",
+      "oczekiwane": {
+        "kategoria": "reklamacja",
+        "priorytet": "wysoki",
+        "sentyment": "negatywny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klient zgłasza wadę towaru (laptop nie włącza się), co kwalifikuje sprawę jako reklamację mimo żądania zwrotu pieniędzy. Priorytet jest wysoki, ponieważ dotyczy wady towaru. Sentyment jest rzeczowy i neutralny. Język to polski. Numer zamówienia to 174.",
+        "kategoria": "reklamacja",
+        "priorytet": "wysoki",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": "174"
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": false,
+        "jezyk": true
+      },
+      "tokeny": [
+        973,
+        145
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Reklamacje",
+        "osoba": "Anna (serwis)",
+        "regula": "kategoria = reklamacja"
+      }
+    },
+    {
+      "id": 10,
+      "subject": "Dziękuję!",
+      "oczekiwane": {
+        "kategoria": "pytanie",
+        "priorytet": "niski",
+        "sentyment": "pozytywny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Czy to spam? Nie. Czy klient opisuje wadę? Nie. Czy chce oddać sprawny towar? Nie. Wszystko inne - podziękowania. Priorytet: podziękowania bez pośpiechu. Sentyment: zachwyt i pozytywny ton. Język: pl. Numer zamówienia: brak.",
+        "kategoria": "pytanie",
+        "priorytet": "niski",
+        "sentyment": "pozytywny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        945,
+        136
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Obsługa klienta",
+        "osoba": "Kasia (BOK)",
+        "regula": "domyślna"
+      }
+    },
+    {
+      "id": 11,
+      "subject": "Lieferung nach Deutschland?",
+      "oczekiwane": {
+        "kategoria": "pytanie",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "de"
+      },
+      "model": {
+        "uzasadnienie": "Klient pyta o zasady wysyłki zagranicznej przed zakupem. To nie jest spam, wada towaru ani zwrot sprawnego przedmiotu, więc kategoria to pytanie. Pytanie bez pośpiechu i o zasady przed zakupem daje niski priorytet. Ton jest spokojny, więc sentyment neutralny. Język to niemiecki (de). Brak numeru zamówienia.",
+        "kategoria": "pytanie",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "de",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": false,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        944,
+        153
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Obsługa zagraniczna",
+        "osoba": "Tomek (BOK, EN/DE)",
+        "regula": "pytanie w języku obcym"
+      }
+    },
+    {
+      "id": 12,
+      "subject": "Gdzie moja paczka",
+      "oczekiwane": {
+        "kategoria": "pytanie",
+        "priorytet": "wysoki",
+        "sentyment": "negatywny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "To nie jest wada towaru, tylko opóźnienie przesyłki, więc kategoria to pytanie (punkt 4). Ponieważ klient jest poirytowany opóźnieniem przesyłki, priorytet to wysoki, a sentyment negatywny. Język to polski. Numer zamówienia to 172.",
+        "kategoria": "pytanie",
+        "priorytet": "wysoki",
+        "sentyment": "negatywny",
+        "jezyk": "pl",
+        "numer_zamowienia": "172"
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        969,
+        143
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Obsługa klienta",
+        "osoba": "Kasia (BOK)",
+        "regula": "domyślna"
+      }
+    },
+    {
+      "id": 13,
+      "subject": "Zwrot – zły model",
+      "oczekiwane": {
+        "kategoria": "zwrot",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klientka chce oddać sprawny, nieotwarty towar (zły model), co kwalifikuje się jako zwrot. Priorytet jest normalny ze względu na standardowe zapytanie o procedurę. Sentyment jest neutralny (spokojny opis pomyłki). Język to polski. Brak numeru zamówienia.",
+        "kategoria": "zwrot",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        969,
+        139
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Zwroty",
+        "osoba": "Piotr (magazyn)",
+        "regula": "kategoria = zwrot"
+      }
+    },
+    {
+      "id": 14,
+      "subject": "Odbierz 0,5 BTC!",
+      "oczekiwane": {
+        "kategoria": "spam",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "1. Czy to masowa oferta, newsletter, phishing albo wygrana? Tak, to oferta nagrody w kryptowalutach z podejrzanego adresu, więc kategoria to spam. Priorytet to niski. Sentyment jest pozytywny z uwagi na radosny ton wiadomości o wygranej. Język to polski. Brak numeru zamówienia.",
+        "kategoria": "spam",
+        "priorytet": "niski",
+        "sentyment": "pozytywny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": false,
+        "jezyk": true
+      },
+      "tokeny": [
+        957,
+        142
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Spam",
+        "osoba": "—",
+        "regula": "kategoria = spam"
+      }
+    },
+    {
+      "id": 15,
+      "subject": "Karta graficzna – głośny wentylator",
+      "oczekiwane": {
+        "kategoria": "reklamacja",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Czy to spam? Nie. Czy klient opisuje wadę towaru, który już ma? Tak, wentylator terkotać zaczął. Kategoria to reklamacja. Priorytet to wysoki ze względu na wadę towaru. Sentyment jest rzeczowy, więc neutralny. Język to polski. Brak numeru zamówienia.",
+        "kategoria": "reklamacja",
+        "priorytet": "wysoki",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": false,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        956,
+        137
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Reklamacje",
+        "osoba": "Anna (serwis)",
+        "regula": "kategoria = reklamacja"
+      }
+    },
+    {
+      "id": 16,
+      "subject": "Питання щодо оплати",
+      "oczekiwane": {
+        "kategoria": "pytanie",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "uk"
+      },
+      "model": {
+        "uzasadnienie": "Klientka pyta o zasady płatności i dostawy przed zakupem. To nie jest spam, wada towaru ani chęć zwrotu sprawnego przedmiotu, więc kategoria to pytanie. Dotyczy to pytań bez pośpiechu przed zakupem, priorytet niski. Ton jest grzeczny i neutralny. Język ukraiński, brak numeru zamówienia.",
+        "kategoria": "pytanie",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "uk",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": false,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        941,
+        151
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Obsługa zagraniczna",
+        "osoba": "Tomek (BOK, EN/DE)",
+        "regula": "pytanie w języku obcym"
+      }
+    },
+    {
+      "id": 17,
+      "subject": "Odstąpienie od umowy",
+      "oczekiwane": {
+        "kategoria": "zwrot",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klient chce oddać sprawny towar, który już ma, więc to zwrot. Standardowy zwrot, spokojny ton bez emocji. Język polski. Numer zamówienia to 175.",
+        "kategoria": "zwrot",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": "175"
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        961,
+        112
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Zwroty",
+        "osoba": "Piotr (magazyn)",
+        "regula": "kategoria = zwrot"
+      }
+    },
+    {
+      "id": 18,
+      "subject": "Oferta współpracy dla Twojego zespołu",
+      "oczekiwane": {
+        "kategoria": "spam",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Czy to masowa oferta, newsletter, phishing albo wygrana, a nie sprawa klienta? Tak, to masowa oferta rekrutacyjna. Kategoria: spam. Priorytet: niski. Sentyment: neutralny. Język: pl. Numer zamówienia: null.",
+        "kategoria": "spam",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        956,
+        125
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Spam",
+        "osoba": "—",
+        "regula": "kategoria = spam"
+      }
+    },
+    {
+      "id": 19,
+      "subject": "Kurier uszkodził paczkę",
+      "oczekiwane": {
+        "kategoria": "reklamacja",
+        "priorytet": "wysoki",
+        "sentyment": "negatywny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klient opisuje uszkodzenie towaru (urwany uchwyt kamery w uszkodzonej paczce), co kwalifikuje się jako reklamacja. Priorytet jest wysoki ze względu na uszkodzony towar. Sentyment jest neutralny, mimo trudnej sytuacji, opis jest rzeczowy. Język to polski. Numer zamówienia to 180.",
+        "kategoria": "reklamacja",
+        "priorytet": "wysoki",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": "180"
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": false,
+        "jezyk": true
+      },
+      "tokeny": [
+        962,
+        148
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Reklamacje",
+        "osoba": "Anna (serwis)",
+        "regula": "kategoria = reklamacja"
+      }
+    },
+    {
+      "id": 20,
+      "subject": "Dostępność RAM",
+      "oczekiwane": {
+        "kategoria": "pytanie",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klient pyta o dostępność towaru przed zakupem, co kwalifikuje się jako pytanie. Brak pośpiechu i zasady przed zakupem to niski priorytet. Ton jest rzeczowy i spokojny, więc sentyment jest neutralny. Język to polski (pl), a numer zamówienia nie występuje.",
+        "kategoria": "pytanie",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": false,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        936,
+        135
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Obsługa klienta",
+        "osoba": "Kasia (BOK)",
+        "regula": "domyślna"
+      }
+    },
+    {
+      "id": 21,
+      "subject": "pilne",
+      "oczekiwane": {
+        "kategoria": "pytanie",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Czy jest to spam? Nie. Czy klient opisuje wadę fizyczną? Nie. Czy chce oddać towar? Nie. Wszystko inne to pytanie (pytanie o zasady/asortyment przed zakupem). Priorytet niski, ponieważ to pytanie o zasady bez pośpiechu. Sentyment neutralny. Język polski, brak numeru zamówienia.",
+        "kategoria": "pytanie",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": false,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        951,
+        146
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Obsługa klienta",
+        "osoba": "Kasia (BOK)",
+        "regula": "domyślna"
+      }
+    },
+    {
+      "id": 22,
+      "subject": "Zwrot prezentu",
+      "oczekiwane": {
+        "kategoria": "zwrot",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klientka chce oddać sprawny towar (monitor), który już ma, co kwalifikuje sprawę jako zwrot. Priorytet jest normalny ze względu na standardową procedurę zwrotu. Sentyment jest rzeczowy i neutralny. Język wiadomości to polski, a numer zamówienia nie został podany.",
+        "kategoria": "zwrot",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        947,
+        135
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Zwroty",
+        "osoba": "Piotr (magazyn)",
+        "regula": "kategoria = zwrot"
+      }
+    },
+    {
+      "id": 23,
+      "subject": "Return request",
+      "oczekiwane": {
+        "kategoria": "zwrot",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "en"
+      },
+      "model": {
+        "uzasadnienie": "Klientka chce oddać sprawny towar (myszkę bez wady), co kwalifikuje się jako zwrot. Sprawa standardowa, ton rzeczowy.",
+        "kategoria": "zwrot",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "en",
+        "numer_zamowienia": "173"
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        947,
+        102
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Zwroty",
+        "osoba": "Piotr (magazyn)",
+        "regula": "kategoria = zwrot"
+      }
+    },
+    {
+      "id": 24,
+      "subject": "Podwójnie pobrana płatność",
+      "oczekiwane": {
+        "kategoria": "pytanie",
+        "priorytet": "pilny",
+        "sentyment": "negatywny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Czy to spam? Nie. Czy klient opisuje wadę towaru? Nie, to problem z płatnością. Czy to sprawny towar do zwrotu? Nie. Zatem kategoria to pytanie (dotyczące błędnie pobranej płatności). Priorytet: pieniądze klienta pobrane błędnie, więc pilny. Sentyment: neutralny, rzeczowy opis problemu mimo trudnej sytuacji. Język: pl. Numer zamówienia: 182.",
+        "kategoria": "pytanie",
+        "priorytet": "pilny",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": "182"
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": false,
+        "jezyk": true
+      },
+      "tokeny": [
+        964,
+        176
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Obsługa klienta",
+        "osoba": "Kasia (BOK)",
+        "regula": "domyślna"
+      }
+    },
+    {
+      "id": 25,
+      "subject": "Laptop do grafiki",
+      "oczekiwane": {
+        "kategoria": "pytanie",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Czy to spam? Nie. Czy klient opisuje wadę? Nie. Czy to zwrot sprawnego towaru? Nie. Wszystko inne - pytanie o zasady lub produkt przed zakupem. Priorytet niski, bo to zapytanie przed zakupem bez pośpiechu. Sentyment neutralny. Język polski.",
+        "kategoria": "pytanie",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": false,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        959,
+        135
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Obsługa klienta",
+        "osoba": "Kasia (BOK)",
+        "regula": "domyślna"
+      }
+    },
+    {
+      "id": 26,
+      "subject": "Nowości w hurtowni – grudzień",
+      "oczekiwane": {
+        "kategoria": "spam",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "To jest masowa oferta i newsletter, a nie sprawa klienta, więc kategoria to spam. Priorytet to niski. Sentyment jest pozytywny z racji reklamowego tonu. Język to pl. Numer zamówienia nie występuje.",
+        "kategoria": "spam",
+        "priorytet": "niski",
+        "sentyment": "pozytywny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": false,
+        "jezyk": true
+      },
+      "tokeny": [
+        971,
+        118
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Spam",
+        "osoba": "—",
+        "regula": "kategoria = spam"
+      }
+    },
+    {
+      "id": 27,
+      "subject": "Reklamacja – odpowiedź po 14 dniach?",
+      "oczekiwane": {
+        "kategoria": "reklamacja",
+        "priorytet": "pilny",
+        "sentyment": "negatywny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klient zgłasza przekroczenie 14-dniowego terminu na odpowiedź na reklamację. Ponieważ minął termin ustawowy, kategoria to reklamacja, priorytet pilny, sentyment negatywny z powodu pretensji, język pl, brak numeru zamówienia w treści.",
+        "kategoria": "reklamacja",
+        "priorytet": "pilny",
+        "sentyment": "negatywny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        969,
+        132
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Eskalacja",
+        "osoba": "Marta (kierownik sklepu)",
+        "regula": "priorytet pilny + sentyment negatywny"
+      }
+    },
+    {
+      "id": 28,
+      "subject": "Zmiana adresu dostawy",
+      "oczekiwane": {
+        "kategoria": "pytanie",
+        "priorytet": "wysoki",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klientka pyta o możliwość zmiany adresu w zamówieniu przed wysyłką, nie ma tu wady towaru ani zwrotu, więc to inne pytanie. Sprawa ma wysoki priorytet, bo za kilka dni zmiana nie będzie możliwa. Ton jest spokojny, język polski.",
+        "kategoria": "pytanie",
+        "priorytet": "wysoki",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": "183"
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        958,
+        132
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Obsługa klienta",
+        "osoba": "Kasia (BOK)",
+        "regula": "domyślna"
+      }
+    },
+    {
+      "id": 29,
+      "subject": "Brakuje kabla",
+      "oczekiwane": {
+        "kategoria": "reklamacja",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klient zgłasza brak elementu (kabla DisplayPort) w towarze, który już ma, co zgodnie z procedurą kwalifikuje się jako reklamacja. Priorytet jest normalny ze względu na spokojny opis brakującego elementu drobnego sprzętu. Sentyment jest neutralny (rzeczowy opis braku). Język to polski. Numer zamówienia to 184.",
+        "kategoria": "reklamacja",
+        "priorytet": "normalny",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": "184"
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        945,
+        155
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Reklamacje",
+        "osoba": "Anna (serwis)",
+        "regula": "kategoria = reklamacja"
+      }
+    },
+    {
+      "id": 30,
+      "subject": "Ile kosztuje zwrot?",
+      "oczekiwane": {
+        "kategoria": "pytanie",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl"
+      },
+      "model": {
+        "uzasadnienie": "Klientka pyta o zasady zwrotu przed zakupem, co zgodnie z procedurą kwalifikuje się jako pytanie. Pytanie jest spokojne i bez pośpiechu, więc priorytet to niski, a sentyment jest neutralny.",
+        "kategoria": "pytanie",
+        "priorytet": "niski",
+        "sentyment": "neutralny",
+        "jezyk": "pl",
+        "numer_zamowienia": null
+      },
+      "trafne": {
+        "kategoria": true,
+        "priorytet": true,
+        "sentyment": true,
+        "jezyk": true
+      },
+      "tokeny": [
+        954,
+        120
+      ],
+      "blad": null,
+      "routing": {
+        "kolejka": "Obsługa klienta",
+        "osoba": "Kasia (BOK)",
+        "regula": "domyślna"
+      }
+    }
+  ]
+}

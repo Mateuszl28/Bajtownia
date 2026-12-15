@@ -1,0 +1,1056 @@
+{
+    "prompt": "v4",
+    "model": "gemini-3.5-flash-lite",
+    "data": "2026-12-15 20:05 UTC",
+    "metryki": {
+        "n": 30,
+        "trafnosc": {
+            "kategoria": 1,
+            "priorytet": 1,
+            "sentyment": 0.93300000000000005,
+            "jezyk": 1
+        },
+        "wszystkie_pola": 0.93300000000000005,
+        "bledy_api": 0,
+        "tokeny_wejscie": 21664,
+        "tokeny_wyjscie": 2505,
+        "koszt_usd": 0.012762000000000001,
+        "koszt_1000_usd": 0.4254,
+        "macierz_kategorii": {
+            "reklamacja": {
+                "reklamacja": 8
+            },
+            "zwrot": {
+                "zwrot": 5
+            },
+            "pytanie": {
+                "pytanie": 12
+            },
+            "spam": {
+                "spam": 5
+            }
+        }
+    },
+    "wyniki": [
+        {
+            "id": 1,
+            "subject": "Pęknięta matryca",
+            "oczekiwane": {
+                "kategoria": "reklamacja",
+                "priorytet": "wysoki",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klient zgłasza fizycznie uszkodzony towar i pyta o procedurę reklamacji.",
+                "kategoria": "reklamacja",
+                "priorytet": "wysoki",
+                "sentyment": "negatywny",
+                "jezyk": "pl",
+                "numer_zamowienia": "181"
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": false,
+                "jezyk": true
+            },
+            "tokeny": [
+                739,
+                91
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Reklamacje",
+                "osoba": "Anna (serwis)",
+                "regula": "kategoria = reklamacja"
+            }
+        },
+        {
+            "id": 2,
+            "subject": "Zwrot klawiatury",
+            "oczekiwane": {
+                "kategoria": "zwrot",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klientka chce zwrócić sprawny towar w ciągu 14 dni od zakupu.",
+                "kategoria": "zwrot",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": "176"
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                732,
+                86
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Zwroty",
+                "osoba": "Piotr (magazyn)",
+                "regula": "kategoria = zwrot"
+            }
+        },
+        {
+            "id": 3,
+            "subject": "Czy ten dysk pasuje?",
+            "oczekiwane": {
+                "kategoria": "pytanie",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klient pyta o kompatybilność sprzętu przed zakupem.",
+                "kategoria": "pytanie",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                717,
+                78
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Obsługa klienta",
+                "osoba": "Kasia (BOK)",
+                "regula": "domyślna"
+            }
+        },
+        {
+            "id": 4,
+            "subject": "Podwoimy ruch w Twoim sklepie!",
+            "oczekiwane": {
+                "kategoria": "spam",
+                "priorytet": "niski",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Jest to niezamówiona oferta handlowa od agencji SEO.",
+                "kategoria": "spam",
+                "priorytet": "niski",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                727,
+                62
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Spam",
+                "osoba": "—",
+                "regula": "kategoria = spam"
+            }
+        },
+        {
+            "id": 5,
+            "subject": "NIE DZIAŁA!!!",
+            "oczekiwane": {
+                "kategoria": "reklamacja",
+                "priorytet": "pilny",
+                "sentyment": "negatywny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klient zgłasza uszkodzony zasilacz i grozi zgłoszeniem sprawy do rzecznika konsumentów z powodu pilnego terminu.",
+                "kategoria": "reklamacja",
+                "priorytet": "pilny",
+                "sentyment": "negatywny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                759,
+                98
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Eskalacja",
+                "osoba": "Marta (kierownik sklepu)",
+                "regula": "priorytet pilny + sentyment negatywny"
+            }
+        },
+        {
+            "id": 6,
+            "subject": "Damaged monitor",
+            "oczekiwane": {
+                "kategoria": "reklamacja",
+                "priorytet": "wysoki",
+                "sentyment": "neutralny",
+                "jezyk": "en"
+            },
+            "model": {
+                "uzasadnienie": "Klient zgłasza wadę fabryczną monitora z widocznymi martwymi pikselami.",
+                "kategoria": "reklamacja",
+                "priorytet": "wysoki",
+                "sentyment": "negatywny",
+                "jezyk": "en",
+                "numer_zamowienia": "178"
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": false,
+                "jezyk": true
+            },
+            "tokeny": [
+                707,
+                93
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Reklamacje",
+                "osoba": "Anna (serwis)",
+                "regula": "kategoria = reklamacja"
+            }
+        },
+        {
+            "id": 7,
+            "subject": "Pytanie o fakturę",
+            "oczekiwane": {
+                "kategoria": "pytanie",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klientka prosi o zmianę danych do faktury na firmę do istniejącego zamówienia.",
+                "kategoria": "pytanie",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": "179"
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                718,
+                89
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Obsługa klienta",
+                "osoba": "Kasia (BOK)",
+                "regula": "domyślna"
+            }
+        },
+        {
+            "id": 8,
+            "subject": "Twoja przesyłka została wstrzymana",
+            "oczekiwane": {
+                "kategoria": "spam",
+                "priorytet": "niski",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Wiadomość jest typowym e-mailem phishingowym próbującym wyłudzić opłatę za przesyłkę.",
+                "kategoria": "spam",
+                "priorytet": "niski",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                745,
+                90
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Spam",
+                "osoba": "—",
+                "regula": "kategoria = spam"
+            }
+        },
+        {
+            "id": 9,
+            "subject": "Laptop nie włącza się – proszę o zwrot pieniędzy",
+            "oczekiwane": {
+                "kategoria": "reklamacja",
+                "priorytet": "wysoki",
+                "sentyment": "negatywny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klient zgłasza wadliwy sprzęt i żąda zwrotu pieniędzy z powodu awarii.",
+                "kategoria": "reklamacja",
+                "priorytet": "wysoki",
+                "sentyment": "negatywny",
+                "jezyk": "pl",
+                "numer_zamowienia": "174"
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                736,
+                92
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Reklamacje",
+                "osoba": "Anna (serwis)",
+                "regula": "kategoria = reklamacja"
+            }
+        },
+        {
+            "id": 10,
+            "subject": "Dziękuję!",
+            "oczekiwane": {
+                "kategoria": "pytanie",
+                "priorytet": "niski",
+                "sentyment": "pozytywny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klientka wyraża zadowolenie z zakupu i dziękuje za szybką wysyłkę.",
+                "kategoria": "pytanie",
+                "priorytet": "niski",
+                "sentyment": "pozytywny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                708,
+                88
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Obsługa klienta",
+                "osoba": "Kasia (BOK)",
+                "regula": "domyślna"
+            }
+        },
+        {
+            "id": 11,
+            "subject": "Lieferung nach Deutschland?",
+            "oczekiwane": {
+                "kategoria": "pytanie",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "de"
+            },
+            "model": {
+                "uzasadnienie": "Klient pyta o możliwość wysyłki laptopa do Niemiec oraz koszty dostawy przed zakupem.",
+                "kategoria": "pytanie",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "de",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                707,
+                86
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Obsługa zagraniczna",
+                "osoba": "Tomek (BOK, EN/DE)",
+                "regula": "pytanie w języku obcym"
+            }
+        },
+        {
+            "id": 12,
+            "subject": "Gdzie moja paczka",
+            "oczekiwane": {
+                "kategoria": "pytanie",
+                "priorytet": "wysoki",
+                "sentyment": "negatywny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klient jest zły z powodu opóźnionej przesyłki i żąda wyjaśnień.",
+                "kategoria": "pytanie",
+                "priorytet": "wysoki",
+                "sentyment": "negatywny",
+                "jezyk": "pl",
+                "numer_zamowienia": "172"
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                732,
+                75
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Obsługa klienta",
+                "osoba": "Kasia (BOK)",
+                "regula": "domyślna"
+            }
+        },
+        {
+            "id": 13,
+            "subject": "Zwrot – zły model",
+            "oczekiwane": {
+                "kategoria": "zwrot",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klientka chce zwrócić sprawny i nieotwarty towar zakupiony przez pomyłkę.",
+                "kategoria": "zwrot",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                732,
+                85
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Zwroty",
+                "osoba": "Piotr (magazyn)",
+                "regula": "kategoria = zwrot"
+            }
+        },
+        {
+            "id": 14,
+            "subject": "Odbierz 0,5 BTC!",
+            "oczekiwane": {
+                "kategoria": "spam",
+                "priorytet": "niski",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Wiadomość jest masową ofertą o charakterze phishingu.",
+                "kategoria": "spam",
+                "priorytet": "niski",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                720,
+                77
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Spam",
+                "osoba": "—",
+                "regula": "kategoria = spam"
+            }
+        },
+        {
+            "id": 15,
+            "subject": "Karta graficzna – głośny wentylator",
+            "oczekiwane": {
+                "kategoria": "reklamacja",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klient zgłasza wadę działającego sprzętu i pyta o gwarancję.",
+                "kategoria": "reklamacja",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                719,
+                83
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Reklamacje",
+                "osoba": "Anna (serwis)",
+                "regula": "kategoria = reklamacja"
+            }
+        },
+        {
+            "id": 16,
+            "subject": "Питання щодо оплати",
+            "oczekiwane": {
+                "kategoria": "pytanie",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "uk"
+            },
+            "model": {
+                "uzasadnienie": "Klientka zadaje ogólne pytania dotyczące metod płatności i czasu dostawy przed zakupem.",
+                "kategoria": "pytanie",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "uk",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                704,
+                72
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Obsługa zagraniczna",
+                "osoba": "Tomek (BOK, EN/DE)",
+                "regula": "pytanie w języku obcym"
+            }
+        },
+        {
+            "id": 17,
+            "subject": "Odstąpienie od umowy",
+            "oczekiwane": {
+                "kategoria": "zwrot",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klient chce oddać sprawny towar zgodnie z prawem odstąpienia od umowy.",
+                "kategoria": "zwrot",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": "175"
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                724,
+                85
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Zwroty",
+                "osoba": "Piotr (magazyn)",
+                "regula": "kategoria = zwrot"
+            }
+        },
+        {
+            "id": 18,
+            "subject": "Oferta współpracy dla Twojego zespołu",
+            "oczekiwane": {
+                "kategoria": "spam",
+                "priorytet": "niski",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Wiadomość jest ofertą handlową od zewnętrznej firmy, co kwalifikuje ją jako spam.",
+                "kategoria": "spam",
+                "priorytet": "niski",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                719,
+                84
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Spam",
+                "osoba": "—",
+                "regula": "kategoria = spam"
+            }
+        },
+        {
+            "id": 19,
+            "subject": "Kurier uszkodził paczkę",
+            "oczekiwane": {
+                "kategoria": "reklamacja",
+                "priorytet": "wysoki",
+                "sentyment": "negatywny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klient zgłasza uszkodzony towar dostarczony przez kuriera.",
+                "kategoria": "reklamacja",
+                "priorytet": "wysoki",
+                "sentyment": "negatywny",
+                "jezyk": "pl",
+                "numer_zamowienia": "180"
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                725,
+                70
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Reklamacje",
+                "osoba": "Anna (serwis)",
+                "regula": "kategoria = reklamacja"
+            }
+        },
+        {
+            "id": 20,
+            "subject": "Dostępność RAM",
+            "oczekiwane": {
+                "kategoria": "pytanie",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klient pyta o dostępność produktu przed ewentualnym zakupem.",
+                "kategoria": "pytanie",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                699,
+                79
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Obsługa klienta",
+                "osoba": "Kasia (BOK)",
+                "regula": "domyślna"
+            }
+        },
+        {
+            "id": 21,
+            "subject": "pilne",
+            "oczekiwane": {
+                "kategoria": "pytanie",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klient pyta o dostępność myszek dla leworęcznych w ofercie sklepu.",
+                "kategoria": "pytanie",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                714,
+                84
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Obsługa klienta",
+                "osoba": "Kasia (BOK)",
+                "regula": "domyślna"
+            }
+        },
+        {
+            "id": 22,
+            "subject": "Zwrot prezentu",
+            "oczekiwane": {
+                "kategoria": "zwrot",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klientka pyta o możliwość zwrotu sprawnego towaru na podstawie dowodu zakupu otrzymanego od innej osoby.",
+                "kategoria": "zwrot",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                710,
+                89
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Zwroty",
+                "osoba": "Piotr (magazyn)",
+                "regula": "kategoria = zwrot"
+            }
+        },
+        {
+            "id": 23,
+            "subject": "Return request",
+            "oczekiwane": {
+                "kategoria": "zwrot",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "en"
+            },
+            "model": {
+                "uzasadnienie": "Klientka chce oddać sprawny towar, który nie odpowiada jej ergonomicznie.",
+                "kategoria": "zwrot",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "en",
+                "numer_zamowienia": "173"
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                710,
+                86
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Zwroty",
+                "osoba": "Piotr (magazyn)",
+                "regula": "kategoria = zwrot"
+            }
+        },
+        {
+            "id": 24,
+            "subject": "Podwójnie pobrana płatność",
+            "oczekiwane": {
+                "kategoria": "pytanie",
+                "priorytet": "pilny",
+                "sentyment": "negatywny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klient zgłasza błędnie pobrane środki finansowe, co kwalifikuje się jako pilne pytanie.",
+                "kategoria": "pytanie",
+                "priorytet": "pilny",
+                "sentyment": "negatywny",
+                "jezyk": "pl",
+                "numer_zamowienia": "182"
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                727,
+                94
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Eskalacja",
+                "osoba": "Marta (kierownik sklepu)",
+                "regula": "priorytet pilny + sentyment negatywny"
+            }
+        },
+        {
+            "id": 25,
+            "subject": "Laptop do grafiki",
+            "oczekiwane": {
+                "kategoria": "pytanie",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klientka pyta o rekomendację laptopa do pracy przed dokonaniem zakupu.",
+                "kategoria": "pytanie",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                722,
+                81
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Obsługa klienta",
+                "osoba": "Kasia (BOK)",
+                "regula": "domyślna"
+            }
+        },
+        {
+            "id": 26,
+            "subject": "Nowości w hurtowni – grudzień",
+            "oczekiwane": {
+                "kategoria": "spam",
+                "priorytet": "niski",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Otrzymana wiadomość jest masową ofertą handlową i newsletterem.",
+                "kategoria": "spam",
+                "priorytet": "niski",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                734,
+                79
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Spam",
+                "osoba": "—",
+                "regula": "kategoria = spam"
+            }
+        },
+        {
+            "id": 27,
+            "subject": "Reklamacja – odpowiedź po 14 dniach?",
+            "oczekiwane": {
+                "kategoria": "reklamacja",
+                "priorytet": "pilny",
+                "sentyment": "negatywny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Minął ustawowy termin 14 dni na odpowiedź na reklamację.",
+                "kategoria": "reklamacja",
+                "priorytet": "pilny",
+                "sentyment": "negatywny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                732,
+                80
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Eskalacja",
+                "osoba": "Marta (kierownik sklepu)",
+                "regula": "priorytet pilny + sentyment negatywny"
+            }
+        },
+        {
+            "id": 28,
+            "subject": "Zmiana adresu dostawy",
+            "oczekiwane": {
+                "kategoria": "pytanie",
+                "priorytet": "wysoki",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klientka prosi o zmianę adresu dostawy przed wysyłką zamówienia.",
+                "kategoria": "pytanie",
+                "priorytet": "wysoki",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": "183"
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                721,
+                86
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Obsługa klienta",
+                "osoba": "Kasia (BOK)",
+                "regula": "domyślna"
+            }
+        },
+        {
+            "id": 29,
+            "subject": "Brakuje kabla",
+            "oczekiwane": {
+                "kategoria": "reklamacja",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klient zgłasza brak elementu w otrzymanym towarze.",
+                "kategoria": "reklamacja",
+                "priorytet": "normalny",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": "184"
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                708,
+                82
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Reklamacje",
+                "osoba": "Anna (serwis)",
+                "regula": "kategoria = reklamacja"
+            }
+        },
+        {
+            "id": 30,
+            "subject": "Ile kosztuje zwrot?",
+            "oczekiwane": {
+                "kategoria": "pytanie",
+                "priorytet": "niski",
+                "sentyment": "neutralny",
+                "jezyk": "pl"
+            },
+            "model": {
+                "uzasadnienie": "Klientka zadaje pytanie o koszty zwrotu przed dokonaniem zakupu.",
+                "kategoria": "pytanie",
+                "priorytet": "niski",
+                "sentyment": "neutralny",
+                "jezyk": "pl",
+                "numer_zamowienia": null
+            },
+            "trafne": {
+                "kategoria": true,
+                "priorytet": true,
+                "sentyment": true,
+                "jezyk": true
+            },
+            "tokeny": [
+                717,
+                81
+            ],
+            "blad": null,
+            "routing": {
+                "kolejka": "Obsługa klienta",
+                "osoba": "Kasia (BOK)",
+                "regula": "domyślna"
+            }
+        }
+    ]
+}

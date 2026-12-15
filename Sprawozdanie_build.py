@@ -208,7 +208,7 @@ def number_headings(body_html: str):
 
 
 # rozdziały zaczynające się od nowej strony
-CHAPTER_BREAKS = {"10", "11"}
+CHAPTER_BREAKS = {"10", "11", "12"}
 
 
 def keep_with_next(body_html: str) -> str:
