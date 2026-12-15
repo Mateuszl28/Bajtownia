@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "acf/faq",
+	"title": "FAQ",
+	"description": "Pytania i odpowiedzi z typu treści FAQ, z danymi strukturalnymi dla Google.",
+	"category": "theme",
+	"icon": "editor-help",
+	"keywords": ["pytania", "faq"],
+	"textdomain": "bajtownia",
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php"
+	},
+	"supports": {
+		"anchor": true,
+		"align": false,
+		"html": false
+	},
+	"style": "file:./style.css"
+}

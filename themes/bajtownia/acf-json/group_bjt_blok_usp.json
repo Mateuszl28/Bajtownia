@@ -1,0 +1,124 @@
+{
+    "key": "group_bjt_blok_usp",
+    "title": "Blok: Przewagi",
+    "fields": [
+        {
+            "key": "field_bjt_usp_heading",
+            "label": "Nagłówek",
+            "name": "heading",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "parent": "group_bjt_blok_usp"
+        },
+        {
+            "key": "field_bjt_usp_items",
+            "label": "Zalety",
+            "name": "items",
+            "aria_label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "min": 1,
+            "max": 6,
+            "button_label": "Dodaj zaletę",
+            "collapsed": "field_bjt_usp_title",
+            "sub_fields": [
+                {
+                    "key": "field_bjt_usp_icon",
+                    "label": "Ikona",
+                    "name": "icon",
+                    "aria_label": "",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "dostawa": "Dostawa",
+                        "zwrot": "Zwrot",
+                        "gwarancja": "Gwarancja",
+                        "doradztwo": "Doradztwo",
+                        "platnosc": "Płatność",
+                        "serwis": "Serwis"
+                    },
+                    "return_format": "value",
+                    "default_value": "dostawa",
+                    "parent_repeater": "field_bjt_usp_items"
+                },
+                {
+                    "key": "field_bjt_usp_title",
+                    "label": "Tytuł",
+                    "name": "title",
+                    "aria_label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_bjt_usp_items"
+                },
+                {
+                    "key": "field_bjt_usp_text",
+                    "label": "Opis",
+                    "name": "text",
+                    "aria_label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "rows": 2,
+                    "new_lines": "",
+                    "parent_repeater": "field_bjt_usp_items"
+                }
+            ],
+            "parent": "group_bjt_blok_usp"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/usp"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Zalety sklepu z ikonami.",
+    "show_in_rest": 0,
+    "modified": 1765800000
+}

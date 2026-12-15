@@ -1,0 +1,97 @@
+{
+    "key": "group_bjt_blok_hero",
+    "title": "Blok: Hero",
+    "fields": [
+        {
+            "key": "field_bjt_hero_title",
+            "label": "Tytuł",
+            "name": "title",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": 80,
+            "parent": "group_bjt_blok_hero"
+        },
+        {
+            "key": "field_bjt_hero_text",
+            "label": "Opis",
+            "name": "text",
+            "aria_label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 3,
+            "new_lines": "",
+            "parent": "group_bjt_blok_hero"
+        },
+        {
+            "key": "field_bjt_hero_image",
+            "label": "Zdjęcie",
+            "name": "image",
+            "aria_label": "",
+            "type": "image",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "preview_size": "medium",
+            "mime_types": "jpg,jpeg,png,webp",
+            "parent": "group_bjt_blok_hero"
+        },
+        {
+            "key": "field_bjt_hero_button",
+            "label": "Przycisk",
+            "name": "button",
+            "aria_label": "",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "parent": "group_bjt_blok_hero"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/hero"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Baner na górze strony.",
+    "show_in_rest": 0,
+    "modified": 1765800000
+}

@@ -1,0 +1,19 @@
+.faq__list {
+	max-width: 48rem;
+}
+
+.faq__item {
+	border-bottom: 1px solid var(--color-line);
+}
+
+.faq__question {
+	padding-block: 1rem;
+	color: var(--color-ink);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.faq__answer {
+	padding-bottom: 0.5rem;
+	color: var(--color-text);
+}
