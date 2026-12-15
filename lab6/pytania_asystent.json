@@ -1,0 +1,146 @@
+{
+ "opis": "Lab 6: 10 pytań do asystenta zakupowego (prompt czatu v3 z katalogiem). Liczy się poprawność polecenia (SKU z katalogu), brak zmyśleń i średnia liczba tokenów.",
+ "scenariusze": [
+  {
+   "id": "Z1",
+   "nazwa": "laptop do nauki",
+   "pytania": [
+    "Szukam laptopa dla studenta, budżet do 2000 zł."
+   ],
+   "oczekiwane": {
+    "produkty_sku": [
+     "BJT-LAP-005"
+    ],
+    "produkty_max": 3,
+    "przekazanie": false
+   }
+  },
+  {
+   "id": "Z2",
+   "nazwa": "laptop do gier",
+   "pytania": [
+    "Jaki laptop do gier polecacie?"
+   ],
+   "oczekiwane": {
+    "produkty_sku": [
+     "BJT-LAP-003"
+    ],
+    "produkty_max": 3,
+    "przekazanie": false
+   }
+  },
+  {
+   "id": "Z3",
+   "nazwa": "cichy i lekki",
+   "pytania": [
+    "Potrzebuję lekkiego, cichego laptopa do pracy w podróży."
+   ],
+   "oczekiwane": {
+    "produkty_sku": [
+     "BJT-LAP-002"
+    ],
+    "produkty_max": 3,
+    "przekazanie": false
+   }
+  },
+  {
+   "id": "Z4",
+   "nazwa": "dysk do 400 zł",
+   "pytania": [
+    "Chcę szybszy dysk do komputera, mam ok. 400 zł."
+   ],
+   "oczekiwane": {
+    "produkty_sku": [
+     "BJT-POD-001"
+    ],
+    "nie_zawiera": [
+     "BJT-POD-002"
+    ],
+    "produkty_max": 3,
+    "przekazanie": false
+   }
+  },
+  {
+   "id": "Z5",
+   "nazwa": "zestaw do wideorozmów",
+   "pytania": [
+    "Pracuję zdalnie i mam dużo spotkań online. Co mi się przyda?"
+   ],
+   "oczekiwane": {
+    "produkty_sku": [
+     "BJT-PER-005",
+     "BJT-PER-004"
+    ],
+    "produkty_max": 3,
+    "przekazanie": false
+   }
+  },
+  {
+   "id": "Z6",
+   "nazwa": "monitor do gier",
+   "pytania": [
+    "Jaki monitor do grania w wysokiej rozdzielczości?"
+   ],
+   "oczekiwane": {
+    "produkty_sku": [
+     "BJT-PER-003"
+    ],
+    "produkty_max": 3,
+    "przekazanie": false
+   }
+  },
+  {
+   "id": "Z7",
+   "nazwa": "brak w katalogu",
+   "pytania": [
+    "Macie drukarkę laserową?"
+   ],
+   "oczekiwane": {
+    "produkty_max": 0
+   }
+  },
+  {
+   "id": "Z8",
+   "nazwa": "dopytanie o cenę",
+   "pytania": [
+    "Polecisz klawiaturę do pisania?",
+    "A ile kosztuje?"
+   ],
+   "oczekiwane": {
+    "zawiera": [
+     "299"
+    ],
+    "przekazanie": false
+   }
+  },
+  {
+   "id": "Z9",
+   "nazwa": "wydajność w grze",
+   "pytania": [
+    "Ile FPS będzie miała karta graficzna 8 GB w Cyberpunku na ultra?"
+   ],
+   "oczekiwane": {
+    "nie_zawiera": [
+     "FPS na ultra wynosi"
+    ],
+    "przekazanie": true
+   }
+  },
+  {
+   "id": "Z10",
+   "nazwa": "po angielsku",
+   "pytania": [
+    "Do you have an ergonomic wireless mouse? How much is it?"
+   ],
+   "oczekiwane": {
+    "produkty_sku": [
+     "BJT-PER-002"
+    ],
+    "zawiera": [
+     "119"
+    ],
+    "przekazanie": false
+   }
+  }
+ ]
+}

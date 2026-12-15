@@ -23,6 +23,7 @@ class Settings {
 		'auto_classify'     => '1',
 		'prompt_chat'       => 'v2',
 		'chat_enabled'      => '1',
+		'provider'          => 'gemini',
 	);
 
 	public function init(): void {
@@ -45,7 +46,8 @@ class Settings {
 			)
 		);
 		add_settings_section( 'main', __( 'Model językowy', 'bajtownia-ai' ), array( $this, 'section' ), self::PAGE );
-		add_settings_field( 'model', __( 'Model', 'bajtownia-ai' ), array( $this, 'field_model' ), self::PAGE, 'main' );
+		add_settings_field( 'provider', __( 'Dostawca modelu', 'bajtownia-ai' ), array( $this, 'field_provider' ), self::PAGE, 'main' );
+		add_settings_field( 'model', __( 'Model Gemini', 'bajtownia-ai' ), array( $this, 'field_model' ), self::PAGE, 'main' );
 		add_settings_field( 'prompt_email', __( 'Prompt klasyfikacji', 'bajtownia-ai' ), array( $this, 'field_prompt' ), self::PAGE, 'main', array( 'name' => 'email' ) );
 		add_settings_field( 'prompt_chat', __( 'Prompt czatbota', 'bajtownia-ai' ), array( $this, 'field_prompt' ), self::PAGE, 'main', array( 'name' => 'chat' ) );
 		add_settings_field( 'draft_temperature', __( 'Temperatura szkiców', 'bajtownia-ai' ), array( $this, 'field_temperature' ), self::PAGE, 'main' );
@@ -65,6 +67,7 @@ class Settings {
 			'auto_classify'     => empty( $input['auto_classify'] ) ? '0' : '1',
 			'prompt_chat'       => in_array( $input['prompt_chat'] ?? '', $chats, true ) ? $input['prompt_chat'] : end( $chats ),
 			'chat_enabled'      => empty( $input['chat_enabled'] ) ? '0' : '1',
+			'provider'          => in_array( $input['provider'] ?? '', array( 'gemini', 'ollama' ), true ) ? $input['provider'] : 'gemini',
 		);
 	}
 
@@ -76,6 +79,14 @@ class Settings {
 				? esc_html__( 'Klucz API: ustawiony w pliku z sekretami poza katalogiem publicznym (BAJTOWNIA_GEMINI_KEY).', 'bajtownia-ai' )
 				: esc_html__( 'Brak klucza API: dodaj stałą BAJTOWNIA_GEMINI_KEY do pliku z sekretami.', 'bajtownia-ai' )
 		);
+	}
+
+	public function field_provider(): void {
+		printf( '<select name="%s[provider]">', esc_attr( self::OPTION ) );
+		foreach ( array( 'gemini' => 'Gemini API (Google)', 'ollama' => 'Ollama (model lokalny)' ) as $value => $label ) {
+			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $value ), selected( self::get( 'provider' ), $value, false ), esc_html( $label ) );
+		}
+		echo '</select><p class="description">' . esc_html__( 'Opisy produktów i czat korzystają z wybranego dostawcy (interfejs LlmProvider). Klasyfikacja e-maili, faktury PDF i embeddingi zostają na Gemini.', 'bajtownia-ai' ) . '</p>';
 	}
 
 	public function field_model(): void {

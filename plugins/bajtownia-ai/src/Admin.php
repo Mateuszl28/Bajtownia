@@ -320,6 +320,27 @@ class Admin {
 				<?php submit_button(); ?>
 			</form>
 
+			<h2><?php esc_html_e( 'Limit dzienny', 'bajtownia-ai' ); ?></h2>
+			<p>
+				<?php
+				$used  = Usage::today();
+				$limit = Usage::daily_limit();
+				printf( esc_html__( 'Dziś zużyto %1$s z %2$s tokenów (%3$d%%). Po przekroczeniu limitu asystent i generator wyłączają się do północy.', 'bajtownia-ai' ), esc_html( number_format_i18n( $used ) ), esc_html( number_format_i18n( $limit ) ), (int) round( 100 * $used / max( 1, $limit ) ) );
+				?>
+			</p>
+
+			<h2><?php esc_html_e( 'Dziennik zapytań (ostatnie 100)', 'bajtownia-ai' ); ?></h2>
+			<div style="max-height:22rem;overflow:auto;max-width:52rem">
+			<table class="widefat striped">
+				<thead><tr><th><?php esc_html_e( 'Czas', 'bajtownia-ai' ); ?></th><th><?php esc_html_e( 'Typ', 'bajtownia-ai' ); ?></th><th><?php esc_html_e( 'Zadanie', 'bajtownia-ai' ); ?></th><th><?php esc_html_e( 'Tokeny we', 'bajtownia-ai' ); ?></th><th><?php esc_html_e( 'Tokeny wy', 'bajtownia-ai' ); ?></th><th>USD</th></tr></thead>
+				<tbody>
+				<?php foreach ( Usage::recent() as [ $time, $type, $task, $in, $out, $cost ] ) : ?>
+					<tr><td><?php echo esc_html( $time ); ?></td><td><?php echo esc_html( $type ); ?></td><td><?php echo esc_html( $task ); ?></td><td><?php echo (int) $in; ?></td><td><?php echo (int) $out; ?></td><td><?php echo esc_html( number_format( (float) $cost, 5 ) ); ?></td></tr>
+				<?php endforeach; ?>
+				</tbody>
+			</table>
+			</div>
+
 			<h2><?php esc_html_e( 'Zużycie tokenów i koszt', 'bajtownia-ai' ); ?></h2>
 			<p class="description"><?php esc_html_e( 'Koszt liczony według cennika płatnego poziomu Gemini API (USD za 1 mln tokenów); na poziomie darmowym wywołania są bezpłatne.', 'bajtownia-ai' ); ?></p>
 			<table class="widefat striped" style="max-width:52rem">

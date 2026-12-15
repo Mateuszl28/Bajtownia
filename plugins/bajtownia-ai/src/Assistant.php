@@ -11,22 +11,26 @@
 
 namespace Bajtownia\AI;
 
+use Bajtownia\AI\Llm\Factory;
+use Bajtownia\AI\Llm\LlmProvider;
+
 defined( 'ABSPATH' ) || exit;
 
 class Assistant {
 
-	const MAX_TOOL_ROUNDS = 2;
 	const LOOKUPS_PER_HOUR = 5; // ochrona przed zgadywaniem numerów zamówień
 
-	private GeminiClient $client;
+	private LlmProvider $llm;
+	private ?GeminiClient $embedder = null; // embeddingi bazy wiedzy (Gemini)
 	private string $version;
 	private string $ip;
 	private array $trace = array(); // przebieg dla ewaluacji: wyszukiwanie, narzędzia, tokeny
 	private string $customer = '';  // wszystko, co napisał klient (weryfikacja argumentów narzędzia)
 	private int $lookups = 0;       // sprawdzenia zamówień w bieżącym pytaniu
+	private array $catalog_ids = array();
 
-	public function __construct( string $version = '', ?GeminiClient $client = null, string $ip = '' ) {
-		$this->client  = $client ?? new GeminiClient();
+	public function __construct( string $version = '', ?LlmProvider $llm = null, string $ip = '' ) {
+		$this->llm     = $llm ?? Factory::make();
 		$this->version = $version ?: Settings::get( 'prompt_chat' );
 		$this->ip      = $ip;
 	}
@@ -38,19 +42,18 @@ class Assistant {
 				'jezyk_klienta'        => array( 'type' => 'string', 'description' => 'Język ostatniej wiadomości klienta, np. polski, English, Deutsch. Odpowiedź pisz w tym języku.' ),
 				'odpowiedz'            => array( 'type' => 'string' ),
 				'zrodla'               => array( 'type' => 'array', 'items' => array( 'type' => 'string' ) ),
+				'produkty'             => array( 'type' => 'array', 'items' => array( 'type' => 'integer' ), 'maxItems' => 3, 'description' => 'ID polecanych produktów z KATALOGU (0–3).' ),
 				'nastroj_klienta'      => array( 'type' => 'string', 'enum' => array( 'spokojny', 'zdenerwowany' ) ),
 				'przekaz_do_czlowieka' => array( 'type' => 'boolean' ),
 				'powod_przekazania'    => array( 'type' => 'string' ),
 			),
-			'required'         => array( 'odpowiedz', 'zrodla', 'nastroj_klienta', 'przekaz_do_czlowieka', 'powod_przekazania' ),
-			'propertyOrdering' => array( 'jezyk_klienta', 'nastroj_klienta', 'odpowiedz', 'zrodla', 'przekaz_do_czlowieka', 'powod_przekazania' ),
+			'required'         => array( 'odpowiedz', 'zrodla', 'produkty', 'nastroj_klienta', 'przekaz_do_czlowieka', 'powod_przekazania' ),
+			'propertyOrdering' => array( 'jezyk_klienta', 'nastroj_klienta', 'odpowiedz', 'zrodla', 'produkty', 'przekaz_do_czlowieka', 'powod_przekazania' ),
 		);
 	}
 
 	public static function tools(): array {
 		return array(
-			array(
-				'functionDeclarations' => array(
 					array(
 						'name'        => 'sprawdz_status_zamowienia',
 						'description' => 'Zwraca status, datę, kwotę i pozycje zamówienia. Działa tylko, gdy numer i e-mail pasują do tego samego zamówienia.',
@@ -63,8 +66,6 @@ class Assistant {
 							'required'   => array( 'numer', 'email' ),
 						),
 					),
-				),
-			),
 		);
 	}
 
@@ -82,98 +83,44 @@ class Assistant {
 		//    (krótkie dopytania typu „a ile to kosztuje?” same nic nie znajdą).
 		$asked  = array_values( array_filter( $messages, static fn( $m ) => 'user' === $m['role'] ) );
 		$prev   = count( $asked ) >= 2 ? $asked[ count( $asked ) - 2 ]['content'] . "\n" : '';
-		$chunks = KnowledgeBase::search( $prev . $question, 5, 0.55, $this->client );
+		$chunks = KnowledgeBase::search( $prev . $question, 5, 0.55 );
 		$this->trace['rag'] = array_map( static fn( $c ) => $c['id'] . ' (' . $c['wynik'] . ')', $chunks );
 
 		$base = $chunks
 			? implode( "\n\n", array_map( static fn( $c ) => "[{$c['id']}] {$c['tytul']}\n{$c['tekst']}", $chunks ) )
 			: '(brak pasujących fragmentów)';
-		$system = str_replace( '{{BAZA}}', $base, Prompts::get( 'chat', $this->version ) );
+		$catalog = Catalog::get();
+		$system  = str_replace( array( '{{BAZA}}', '{{KATALOG}}' ), array( $base, $catalog['text'] ), Prompts::get( 'chat', $this->version ) );
 
-		// 2. Rozmowa w formacie Gemini (assistant → model).
-		$contents = array();
-		foreach ( $messages as $m ) {
-			$contents[] = array(
-				'role'  => 'assistant' === $m['role'] ? 'model' : 'user',
-				'parts' => array( array( 'text' => $m['content'] ) ),
-			);
-		}
-
-		// 3. Narzędzie tylko wtedy, gdy klient podał numer i e-mail: model nie ma czego wymyślać,
+		// 2. Narzędzie tylko wtedy, gdy klient podał numer i e-mail: model nie ma czego wymyślać,
 		//    a zwykłe pytania nie kosztują dodatkowej rundy.
-		$offer = (bool) preg_match( '/(?<!\d)\d{2,10}(?!\d)/', $this->customer ) && (bool) preg_match( '/[^\s@]+@[^\s@]+\.[a-z]{2,}/i', $this->customer );
+		$offer = (bool) preg_match( '/(?<!\\d)\\d{2,10}(?!\\d)/', $this->customer ) && (bool) preg_match( '/[^\\s@]+@[^\\s@]+\\.[a-z]{2,}/i', $this->customer );
 		$this->trace['narzedzie_dostepne'] = $offer;
 
-		// 4. Pętla narzędzi: model może poprosić o status zamówienia (maks. 2 razy).
-		$tokens = array( 0, 0 );
-		for ( $round = 0; ; $round++ ) {
-			$r = $this->client->generate(
-				array_filter(
-					array(
-					'systemInstruction' => array( 'parts' => array( array( 'text' => $system ) ) ),
-					'contents'          => $contents,
-					'tools'             => $offer ? self::tools() : null,
-					'generationConfig'  => array(
-						'temperature'        => 0.2,
-						'maxOutputTokens'    => 600,
-						'responseMimeType'   => 'application/json',
-						'responseJsonSchema' => self::schema(),
-					),
-					)
-				),
-				'czat-' . $this->version
-			);
-			$tokens[0] += $r['input_tokens'];
-			$tokens[1] += $r['output_tokens'];
-
-			if ( ! $r['calls'] || $round >= self::MAX_TOOL_ROUNDS ) {
-				break;
-			}
-			$contents[] = array( 'role' => 'model', 'parts' => $r['parts'] ); // bez zmian: thoughtSignature
-			$responses  = array();
-			foreach ( $r['calls'] as $call ) {
-				$result                = $this->run_tool( $call['name'], (array) ( $call['args'] ?? array() ) );
-				$this->trace['tools'][] = array( 'narzedzie' => $call['name'], 'argumenty' => self::mask( (array) ( $call['args'] ?? array() ) ), 'wynik' => $result );
-				$responses[]           = array(
-					'functionResponse' => array_filter(
-						array(
-							'name'     => $call['name'],
-							'id'       => $call['id'] ?? null,
-							'response' => $result,
-						)
-					),
-				);
-			}
-			$contents[] = array( 'role' => 'user', 'parts' => $responses );
+		// 3. Model (przez interfejs LlmProvider — dostawca z ustawień).
+		$r = $this->llm->complete(
+			$system,
+			array_map( static fn( $m ) => array( 'role' => $m['role'], 'content' => $m['content'] ), $messages ),
+			600,
+			0.2,
+			array(
+				'schema'  => self::schema(),
+				'tools'   => $offer ? self::tools() : array(),
+				'on_tool' => fn( $name, $args ) => $this->run_tool( $name, $args ),
+				'task'    => 'czat-' . $this->version,
+			)
+		);
+		foreach ( $r['tool_calls'] as $call ) {
+			$this->trace['tools'][] = array( 'narzedzie' => $call['name'], 'argumenty' => self::mask( $call['args'] ), 'wynik' => $call['result'] );
 		}
+		$this->trace['tokens'] = array( $r['input_tokens'], $r['output_tokens'] );
+		$this->trace['model']  = $r['model'];
+
 		$data = json_decode( $r['text'], true );
 		if ( ! is_array( $data ) || ! isset( $data['odpowiedz'] ) ) {
-			// Zdarza się pusta odpowiedź albo kolejne wywołanie narzędzia zamiast JSON-a:
-			// ostatnia próba z wyłączonymi narzędziami wymusza odpowiedź zgodną ze schematem.
-			$this->trace['ponowienie'] = $r['calls'] ? 'kolejne wywołanie narzędzia' : 'brak JSON (' . $r['finish'] . ')';
-			$r = $this->client->generate(
-				array(
-					'systemInstruction' => array( 'parts' => array( array( 'text' => $system ) ) ),
-					'contents'          => $contents,
-					'tools'             => self::tools(),
-					'toolConfig'        => array( 'functionCallingConfig' => array( 'mode' => 'NONE' ) ),
-					'generationConfig'  => array(
-						'temperature'        => 0.2,
-						'maxOutputTokens'    => 600,
-						'responseMimeType'   => 'application/json',
-						'responseJsonSchema' => self::schema(),
-					),
-				),
-				'czat-' . $this->version
-			);
-			$tokens[0] += $r['input_tokens'];
-			$tokens[1] += $r['output_tokens'];
-			$data       = json_decode( $r['text'], true );
+			throw new \RuntimeException( 'Model nie zwrócił poprawnej odpowiedzi.' );
 		}
-		$this->trace['tokens'] = $tokens;
-		if ( ! is_array( $data ) || ! isset( $data['odpowiedz'] ) ) {
-			throw new \RuntimeException( 'Model nie zwrócił odpowiedzi (finishReason: ' . $r['finish'] . ').' );
-		}
+		$this->catalog_ids = $catalog['ids'];
 		return $this->guard( $data, $chunks );
 	}
 
@@ -201,10 +148,21 @@ class Assistant {
 		// Jeśli model odsyła do konsultanta, klient powinien od razu dostać formularz przekazania.
 		$refers  = (bool) preg_match( '/konsultant|consultant|berater/iu', $answer );
 		$handoff = ! empty( $data['przekaz_do_czlowieka'] ) || 'zdenerwowany' === $mood || $refers;
+
+		// Produkty: tylko ID, które są w katalogu wysłanym modelowi; karty z bazy, maks. 3.
+		$products = array();
+		foreach ( array_slice( array_unique( array_map( 'intval', (array) ( $data['produkty'] ?? array() ) ) ), 0, 3 ) as $id ) {
+			if ( in_array( $id, $this->catalog_ids, true ) && ( $card = Catalog::card( $id ) ) ) {
+				$products[] = $card;
+			} elseif ( $id ) {
+				$this->trace['odrzucone_id'][] = $id;
+			}
+		}
 		return array(
 			'answer'  => mb_substr( $answer, 0, 1200 ),
-			'sources' => $sources,
-			'handoff' => $handoff,
+			'sources'  => $sources,
+			'products' => $products,
+			'handoff'  => $handoff,
 			'reason'  => $handoff ? ( (string) ( $data['powod_przekazania'] ?? '' ) ?: ( $refers ? 'odpowiedź odsyła do konsultanta' : 'klient zdenerwowany' ) ) : '',
 			'mood'    => $mood,
 			'trace'   => $this->trace,

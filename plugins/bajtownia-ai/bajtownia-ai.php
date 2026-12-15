@@ -2,9 +2,10 @@
 /**
  * Plugin Name: Bajtownia AI
  * Description: Model językowy w obsłudze sklepu: klasyfikacja i routing e-maili, ekstrakcja danych z faktur PDF, szkice odpowiedzi zatwierdzane przez człowieka.
- * Version: 0.2.0
+ * Version: 0.3.0
  * Requires at least: 6.8
  * Requires PHP: 8.2
+ * Requires Plugins: woocommerce
  * Author: Zespół Bajtownia
  * Text Domain: bajtownia-ai
  *
@@ -15,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BAJTOWNIA_AI_VERSION', '0.2.0' );
+define( 'BAJTOWNIA_AI_VERSION', '0.3.0' );
 define( 'BAJTOWNIA_AI_PATH', plugin_dir_path( __FILE__ ) );
 
 // Autoload z Composera; bez `composer install` ten sam podział PSR-4 obsługuje prosty autoloader.

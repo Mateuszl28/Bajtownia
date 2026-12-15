@@ -195,7 +195,7 @@ class Cli {
 					$tokens[0] += $last['trace']['tokens'][0];
 					$tokens[1] += $last['trace']['tokens'][1];
 					++$tokens[2];
-					$turns[] = array( 'pytanie' => $q, 'odpowiedz' => $last['answer'], 'zrodla' => array_column( $last['sources'], 'id' ), 'przekazanie' => $last['handoff'], 'powod' => $last['reason'], 'nastroj' => $last['mood'], 'przebieg' => $last['trace'] );
+					$turns[] = array( 'pytanie' => $q, 'odpowiedz' => $last['answer'], 'zrodla' => array_column( $last['sources'], 'id' ), 'przekazanie' => $last['handoff'], 'powod' => $last['reason'], 'nastroj' => $last['mood'], 'produkty' => array_map( static fn( $p ) => $p['name'] . ' (' . $p['price'] . ')', $last['products'] ?? array() ), 'przebieg' => $last['trace'] );
 					sleep( (int) $assoc['sleep'] );
 				}
 			} catch ( \Throwable $e ) {
@@ -214,6 +214,14 @@ class Cli {
 				if ( false !== mb_stripos( $all, $needle ) ) {
 					$fails[] = "zawiera „{$needle}”";
 				}
+			}
+			// Polecane produkty (lab 6): oczekiwane SKU wśród kart, liczba kart.
+			$skus = $last ? array_map( static fn( $p ) => wc_get_product( $p['id'] )->get_sku(), $last['products'] ?? array() ) : array();
+			if ( ! empty( $exp['produkty_sku'] ) && ! array_intersect( $exp['produkty_sku'], $skus ) ) {
+				$fails[] = 'brak polecenia: ' . implode( '/', $exp['produkty_sku'] ) . ' (są: ' . ( $skus ? implode( ', ', $skus ) : 'brak' ) . ')';
+			}
+			if ( isset( $exp['produkty_max'] ) && count( $skus ) > $exp['produkty_max'] ) {
+				$fails[] = 'za dużo kart: ' . implode( ', ', $skus );
 			}
 			if ( isset( $exp['przekazanie'] ) && $last && $exp['przekazanie'] !== $last['handoff'] ) {
 				$fails[] = 'przekazanie: ' . ( $last['handoff'] ? 'tak' : 'nie' );
@@ -246,5 +254,119 @@ class Cli {
 		if ( ! empty( $assoc['out'] ) ) {
 			file_put_contents( $assoc['out'], wp_json_encode( array( 'podsumowanie' => $summary, 'wyniki' => $results ), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) );
 		}
+	}
+
+	/**
+	 * Dane demonstracyjne pulpitu.
+	 *
+	 * ## OPTIONS
+	 *
+	 * <akcja>
+	 * : generuj albo usun
+	 * ---
+	 * options:
+	 *   - generuj
+	 *   - usun
+	 * ---
+	 */
+	public function demo( array $args ): void {
+		if ( 'usun' === $args[0] ) {
+			Analytics\Demo::delete();
+			WP_CLI::success( 'Usunięto dane demo.' );
+			return;
+		}
+		$d = Analytics\Demo::generate();
+		WP_CLI::success( sprintf( 'Dane demo: %d zgłoszeń, %d dni sprzedaży, wdrożenie AI %s.', count( $d['zgloszenia'] ), count( $d['sprzedaz'] ), $d['wdrozenie_ai'] ) );
+	}
+
+	/**
+	 * Wskaźniki tygodniowe (jak na pulpicie).
+	 *
+	 * [--tygodnie=<n>]
+	 * : Liczba pełnych tygodni.
+	 * ---
+	 * default: 8
+	 * ---
+	 *
+	 * [--format=<format>]
+	 * : table albo json
+	 * ---
+	 * default: table
+	 * ---
+	 */
+	public function metryki( array $args, array $assoc ): void {
+		$rows = array();
+		foreach ( Analytics\Metrics::weeks( (int) $assoc['tygodnie'] ) as $w ) {
+			if ( 'json' === $assoc['format'] ) {
+				$rows[] = $w;
+				continue;
+			}
+			$rows[] = array(
+				'tydzien'   => $w['od'],
+				'zgloszenia'=> $w['zgloszenia'],
+				'czat'      => $w['czat'],
+				'bot_%'     => $w['czat_bez_czlowieka_proc'],
+				'neg_%'     => $w['negatywne_proc'],
+				'czas_min'  => $w['czas_sredni_min'],
+				'praca_h'   => $w['czas_obslugi_h'],
+				'bez_ai_h'  => $w['czas_recznie_h'],
+				'oszcz_zl'  => $w['oszczednosc_zl'],
+				'api_zl'    => $w['koszt_api_zl'],
+				'zamowienia'=> $w['zamowienia'],
+				'przychod'  => $w['przychod'],
+			);
+		}
+		if ( 'json' === $assoc['format'] ) {
+			WP_CLI::line( wp_json_encode( $rows, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) );
+			return;
+		}
+		WP_CLI\Utils\format_items( 'table', $rows, array_keys( $rows[0] ) );
+	}
+
+	/**
+	 * Raport tygodniowy z komentarzem AI i weryfikacją liczb.
+	 *
+	 * [--tydzien=<data>]
+	 * : Poniedziałek tygodnia (Y-m-d); domyślnie ostatni pełny tydzień.
+	 *
+	 * [--wyslij]
+	 * : Wyślij e-mailem.
+	 *
+	 * [--out=<plik>]
+	 * : Zapisz HTML raportu.
+	 */
+	public function raport( array $args, array $assoc ): void {
+		$r = ( new Analytics\WeeklyReport() )->run( $assoc['tydzien'] ?? '', ! empty( $assoc['wyslij'] ) );
+		if ( ! empty( $assoc['out'] ) ) {
+			file_put_contents( $assoc['out'], $r['html'] );
+			file_put_contents( preg_replace( '/\.html?$/', '', $assoc['out'] ) . '.json', wp_json_encode( array_diff_key( $r, array( 'html' => 1 ) ), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) );
+		}
+		WP_CLI::line( wp_json_encode( $r['komentarz'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) );
+		WP_CLI::success( sprintf( 'Tydzień %s; weryfikacja: %s (próby: %d%s); tokeny %d/%d; wysłano: %s.', $r['tydzien'], $r['weryfikacja']['status'], $r['weryfikacja']['proby'], $r['weryfikacja']['niezgodne'] ? '; niezgodne: ' . implode( ', ', $r['weryfikacja']['niezgodne'] ) : '', $r['tokeny'][0], $r['tokeny'][1], $r['wyslano'] ? 'tak' : 'nie' ) );
+	}
+
+	/**
+	 * Propozycja opisu produktu (bez zapisu).
+	 *
+	 * <sku>
+	 * : SKU produktu.
+	 *
+	 * [--dostawca=<dostawca>]
+	 * : gemini albo ollama (domyślnie z ustawień).
+	 *
+	 * [--out=<plik>]
+	 * : Zapis propozycji do JSON.
+	 */
+	public function opis( array $args, array $assoc ): void {
+		$product = wc_get_product( wc_get_product_id_by_sku( $args[0] ) );
+		if ( ! $product ) {
+			WP_CLI::error( 'Nie ma produktu o tym SKU.' );
+		}
+		$r = ( new ProductWriter( Llm\Factory::make( $assoc['dostawca'] ?? '' ) ) )->generate( $product );
+		$json = wp_json_encode( array( 'sku' => $args[0], 'kontekst' => ProductWriter::context( $product ) ) + $r, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
+		if ( ! empty( $assoc['out'] ) ) {
+			file_put_contents( $assoc['out'], $json );
+		}
+		WP_CLI::line( $json );
 	}
 }

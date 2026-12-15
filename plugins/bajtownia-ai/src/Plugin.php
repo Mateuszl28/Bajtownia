@@ -16,6 +16,10 @@ class Plugin {
 		( new Inbox() )->init();
 		( new Admin() )->init();
 		( new ChatApi() )->init();
+		( new ProductWriter() )->init();
+		Catalog::init();
+		( new Analytics\Dashboard() )->init();
+		Analytics\WeeklyReport::init();
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'bajtownia-ai', Cli::class );
