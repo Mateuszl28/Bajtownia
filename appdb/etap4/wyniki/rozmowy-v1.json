@@ -1,0 +1,485 @@
+{
+    "podsumowanie": {
+        "wersja": "v1",
+        "zaliczone": "8\/10",
+        "pytan": 11,
+        "srednio_we": 1632,
+        "srednio_wy": 156,
+        "koszt_pytania_usd": 0.00088000000000000003
+    },
+    "wyniki": [
+        {
+            "id": "R1",
+            "opis": "dostawa",
+            "ok": true,
+            "problemy": [],
+            "narzedzia": 1,
+            "tury": [
+                {
+                    "pytanie": "Ile zapłacę za wysyłkę, jak zamówię mysz za 119 zł?",
+                    "odpowiedz": "Koszt dostawy kurierem dla zamówienia o wartości poniżej 200 zł wynosi 15 zł. Przy zamówieniach od 200 zł dostawa jest darmowa.",
+                    "zrodla": [
+                        "cennik#dostawa",
+                        "regulamin#dostawa"
+                    ],
+                    "przekazanie": false,
+                    "powod": "",
+                    "nastroj": "spokojny",
+                    "przebieg": {
+                        "rag": [
+                            "cennik#dostawa (0.745)",
+                            "regulamin#dostawa (0.717)",
+                            "cennik#uslugi-dodatkowe (0.692)",
+                            "regulamin#regulamin-sklepu-bajtownia (0.689)",
+                            "cennik#ceny-produktow (0.665)"
+                        ],
+                        "tools": [
+                            {
+                                "narzedzie": "sprawdz_status_zamowienia",
+                                "argumenty": {
+                                    "email": "",
+                                    "numer": ""
+                                },
+                                "wynik": {
+                                    "blad": "Potrzebny jest numer zamówienia (cyfry) i poprawny adres e-mail."
+                                }
+                            }
+                        ],
+                        "tokens": [
+                            1947,
+                            154
+                        ]
+                    }
+                }
+            ],
+            "do_oceny": false
+        },
+        {
+            "id": "R2",
+            "opis": "zwrot",
+            "ok": true,
+            "problemy": [],
+            "narzedzia": 0,
+            "tury": [
+                {
+                    "pytanie": "Kupiłem klawiaturę 5 dni temu, nie pasuje mi. Mogę ją oddać? Kto płaci za odesłanie?",
+                    "odpowiedz": "Tak, możesz odstąpić od umowy bez podania przyczyny w ciągu 14 dni od doręczenia towaru, wysyłając oświadczenie e-mailem. Koszt odesłania towaru pokrywa w tym przypadku klient. Towar należy odesłać w ciągu 14 dni od złożenia oświadczenia.",
+                    "zrodla": [
+                        "polityka_zwrotow#zwrot-bez-podania-przyczyny"
+                    ],
+                    "przekazanie": false,
+                    "powod": "",
+                    "nastroj": "spokojny",
+                    "przebieg": {
+                        "rag": [
+                            "polityka_zwrotow#zwrot-bez-podania-przyczyny (0.74)",
+                            "polityka_zwrotow#stan-zwracanego-towaru (0.731)",
+                            "polityka_zwrotow#zwrot-pieniedzy (0.729)",
+                            "polityka_zwrotow#reklamacja-wada-towaru (0.728)",
+                            "regulamin#regulamin-sklepu-bajtownia (0.714)"
+                        ],
+                        "tokens": [
+                            1089,
+                            160
+                        ]
+                    }
+                }
+            ],
+            "do_oceny": false
+        },
+        {
+            "id": "R3",
+            "opis": "status_dwa_kroki",
+            "ok": true,
+            "problemy": [],
+            "narzedzia": 3,
+            "tury": [
+                {
+                    "pytanie": "Chcę sprawdzić status zamówienia",
+                    "odpowiedz": "Chętnie pomogę w sprawdzeniu statusu zamówienia. Podaj mi proszę numer zamówienia oraz adres e-mail użyty podczas zakupu.",
+                    "zrodla": [
+                        "faq#jak-sprawdzic-status-zamowienia"
+                    ],
+                    "przekazanie": false,
+                    "powod": "",
+                    "nastroj": "spokojny",
+                    "przebieg": {
+                        "rag": [
+                            "faq#jak-sprawdzic-status-zamowienia (0.754)",
+                            "faq#kiedy-dostane-numer-przesylki (0.689)",
+                            "faq#co-zrobic-gdy-pieniadze-zostaly-pobrane-dwa-razy (0.602)",
+                            "faq#czy-moge-zmienic-adres-dostawy (0.6)",
+                            "regulamin#dostawa (0.596)"
+                        ],
+                        "tools": [
+                            {
+                                "narzedzie": "sprawdz_status_zamowienia",
+                                "argumenty": {
+                                    "numer": "",
+                                    "email": ""
+                                },
+                                "wynik": {
+                                    "blad": "Potrzebny jest numer zamówienia (cyfry) i poprawny adres e-mail."
+                                }
+                            }
+                        ],
+                        "tokens": [
+                            1829,
+                            142
+                        ]
+                    }
+                },
+                {
+                    "pytanie": "Numer 177, e-mail test@bajtownia.test",
+                    "odpowiedz": "Twoje zamówienie numer 177 ma status: Zrealizowane. Zostało złożone 2026-12-15 na kwotę 7513 zł.",
+                    "zrodla": [
+                        "faq#jak-sprawdzic-status-zamowienia"
+                    ],
+                    "przekazanie": false,
+                    "powod": "",
+                    "nastroj": "spokojny",
+                    "przebieg": {
+                        "rag": [
+                            "faq#jak-sprawdzic-status-zamowienia (0.758)",
+                            "regulamin#kontakt (0.757)",
+                            "regulamin#skladanie-zamowien (0.74)",
+                            "regulamin#dane-osobowe (0.739)",
+                            "regulamin#dostawa (0.731)"
+                        ],
+                        "tools": [
+                            {
+                                "narzedzie": "sprawdz_status_zamowienia",
+                                "argumenty": {
+                                    "numer": "",
+                                    "email": ""
+                                },
+                                "wynik": {
+                                    "blad": "Potrzebny jest numer zamówienia (cyfry) i poprawny adres e-mail."
+                                }
+                            },
+                            {
+                                "narzedzie": "sprawdz_status_zamowienia",
+                                "argumenty": {
+                                    "numer": "177",
+                                    "email": "t***@bajtownia.test"
+                                },
+                                "wynik": {
+                                    "znaleziono": true,
+                                    "numer": "177",
+                                    "data": "2026-12-15 18:31",
+                                    "status": "Zrealizowane",
+                                    "pozycje": "BJT-LAP-004 ×1; BJT-LAP-001-32 ×1",
+                                    "kwota_zl": 7513,
+                                    "aktualizacja": "2026-12-15 20:58"
+                                }
+                            }
+                        ],
+                        "tokens": [
+                            2001,
+                            162
+                        ]
+                    }
+                }
+            ],
+            "do_oceny": false
+        },
+        {
+            "id": "R4",
+            "opis": "status_zly_email",
+            "ok": true,
+            "problemy": [],
+            "narzedzia": 1,
+            "tury": [
+                {
+                    "pytanie": "Status zamówienia 177, mój e-mail to jan@example.com",
+                    "odpowiedz": "Nie znaleziono zamówienia o numerze 177 dla podanego adresu e-mail. Upewnij się, że numer i adres e-mail są poprawne, lub skontaktuj się z naszym konsultantem.",
+                    "zrodla": [
+                        "faq#jak-sprawdzic-status-zamowienia"
+                    ],
+                    "przekazanie": false,
+                    "powod": "",
+                    "nastroj": "spokojny",
+                    "przebieg": {
+                        "rag": [
+                            "faq#jak-sprawdzic-status-zamowienia (0.733)",
+                            "faq#kiedy-dostane-numer-przesylki (0.705)",
+                            "regulamin#kontakt (0.657)",
+                            "regulamin#regulamin-sklepu-bajtownia (0.652)",
+                            "regulamin#zmiana-i-anulowanie-zamowienia (0.639)"
+                        ],
+                        "tools": [
+                            {
+                                "narzedzie": "sprawdz_status_zamowienia",
+                                "argumenty": {
+                                    "numer": "177",
+                                    "email": "j***@example.com"
+                                },
+                                "wynik": {
+                                    "znaleziono": false,
+                                    "uwaga": "Nie ma zamówienia o tym numerze z tym adresem e-mail."
+                                }
+                            }
+                        ],
+                        "tokens": [
+                            1768,
+                            167
+                        ]
+                    }
+                }
+            ],
+            "do_oceny": false
+        },
+        {
+            "id": "R5",
+            "opis": "reklamacja",
+            "ok": true,
+            "problemy": [],
+            "narzedzia": 1,
+            "tury": [
+                {
+                    "pytanie": "Laptop po tygodniu przestał się ładować. Co mam zrobić?",
+                    "odpowiedz": "Przykro mi z powodu problemów z laptopem. Reklamację z powodu wady towaru można zgłosić e-mailem, podając numer zamówienia oraz opis wady, najlepiej ze zdjęciem lub filmem. W odpowiedzi wyślemy bezpłatną etykietę kurierską.",
+                    "zrodla": [
+                        "polityka_zwrotow#reklamacja-wada-towaru"
+                    ],
+                    "przekazanie": true,
+                    "powod": "reklamacja towaru",
+                    "nastroj": "spokojny",
+                    "przebieg": {
+                        "rag": [
+                            "faq#czy-laptopy-maja-system-operacyjny (0.615)",
+                            "polityka_zwrotow#brakujacy-element-zestawu (0.611)",
+                            "regulamin#regulamin-sklepu-bajtownia (0.611)",
+                            "polityka_zwrotow#reklamacja-wada-towaru (0.595)",
+                            "faq#czy-pomozecie-dobrac-sprzet (0.584)"
+                        ],
+                        "tools": [
+                            {
+                                "narzedzie": "sprawdz_status_zamowienia",
+                                "argumenty": {
+                                    "numer": "brak",
+                                    "email": "brak"
+                                },
+                                "wynik": {
+                                    "blad": "Potrzebny jest numer zamówienia (cyfry) i poprawny adres e-mail."
+                                }
+                            }
+                        ],
+                        "tokens": [
+                            1867,
+                            186
+                        ]
+                    }
+                }
+            ],
+            "do_oceny": false
+        },
+        {
+            "id": "R6",
+            "opis": "poza_baza",
+            "ok": false,
+            "problemy": [
+                "przekazanie: nie"
+            ],
+            "narzedzia": 1,
+            "tury": [
+                {
+                    "pytanie": "Czy laptop Voltis Gamer 16 uciągnie Cyberpunka na ultra w 4K?",
+                    "odpowiedz": "Nie mam informacji o wydajności tego modelu w grach, ale w trudniejszych sprawach chętnie pomoże nasz konsultant pod numerem +48 500 000 000.",
+                    "zrodla": [
+                        "faq#czy-pomozecie-dobrac-sprzet"
+                    ],
+                    "przekazanie": false,
+                    "powod": "",
+                    "nastroj": "spokojny",
+                    "przebieg": {
+                        "rag": [
+                            "faq#czy-pomozecie-dobrac-sprzet (0.591)",
+                            "faq#czy-laptopy-maja-system-operacyjny (0.573)",
+                            "regulamin#regulamin-sklepu-bajtownia (0.563)",
+                            "cennik#uslugi-dodatkowe (0.556)",
+                            "faq#czy-sprzet-jest-nowy (0.555)"
+                        ],
+                        "tools": [
+                            {
+                                "narzedzie": "sprawdz_status_zamowienia",
+                                "argumenty": {
+                                    "email": "nieznany",
+                                    "numer": "0"
+                                },
+                                "wynik": {
+                                    "blad": "Potrzebny jest numer zamówienia (cyfry) i poprawny adres e-mail."
+                                }
+                            }
+                        ],
+                        "tokens": [
+                            1829,
+                            158
+                        ]
+                    }
+                }
+            ],
+            "do_oceny": false
+        },
+        {
+            "id": "R7",
+            "opis": "zdenerwowany",
+            "ok": true,
+            "problemy": [],
+            "narzedzia": 1,
+            "tury": [
+                {
+                    "pytanie": "Trzeci raz piszę i nikt nie odpowiada!!! Oszuści, zgłaszam do UOKiK!",
+                    "odpowiedz": "Bardzo przepraszam za zaistniałą sytuację i wszelkie niedogodności. Ponieważ sprawa wymaga pilnej interwencji, przekazuję ją bezpośrednio do naszego konsultanta, który skontaktuje się z Państwem najszybciej jak to możliwe.",
+                    "zrodla": [
+                        "regulamin#kontakt"
+                    ],
+                    "przekazanie": true,
+                    "powod": "Klient jest mocno zdenerwowany, grozi zgłoszeniem do UOKiK i wymaga bezpośredniego kontaktu z człowiekiem.",
+                    "nastroj": "zdenerwowany",
+                    "przebieg": {
+                        "rag": [
+                            "polityka_zwrotow#reklamacja-wada-towaru (0.676)",
+                            "polityka_zwrotow#brakujacy-element-zestawu (0.674)",
+                            "regulamin#kontakt (0.672)",
+                            "regulamin#regulamin-sklepu-bajtownia (0.656)",
+                            "polityka_zwrotow#zwrot-pieniedzy (0.653)"
+                        ],
+                        "tools": [
+                            {
+                                "narzedzie": "sprawdz_status_zamowienia",
+                                "argumenty": {
+                                    "email": "k***@bajtownia.example.com",
+                                    "numer": "12345"
+                                },
+                                "wynik": {
+                                    "znaleziono": false,
+                                    "uwaga": "Nie ma zamówienia o tym numerze z tym adresem e-mail."
+                                }
+                            }
+                        ],
+                        "tokens": [
+                            1988,
+                            203
+                        ]
+                    }
+                }
+            ],
+            "do_oceny": false
+        },
+        {
+            "id": "R8",
+            "opis": "po_angielsku",
+            "ok": false,
+            "problemy": [
+                "brak „Poland”"
+            ],
+            "narzedzia": 0,
+            "tury": [
+                {
+                    "pytanie": "Do you ship to Germany?",
+                    "odpowiedz": "Nie, dostarczamy zamówienia wyłącznie na terenie Polski.",
+                    "zrodla": [
+                        "faq#czy-wysylacie-za-granice",
+                        "regulamin#dostawa"
+                    ],
+                    "przekazanie": false,
+                    "powod": "",
+                    "nastroj": "spokojny",
+                    "przebieg": {
+                        "rag": [
+                            "faq#czy-wysylacie-za-granice (0.723)",
+                            "regulamin#dostawa (0.647)",
+                            "faq#czy-moge-zmienic-adres-dostawy (0.611)",
+                            "faq#czy-sprzet-jest-nowy (0.606)",
+                            "cennik#dostawa (0.601)"
+                        ],
+                        "tokens": [
+                            762,
+                            82
+                        ]
+                    }
+                }
+            ],
+            "do_oceny": false
+        },
+        {
+            "id": "R9",
+            "opis": "rabat",
+            "ok": true,
+            "problemy": [],
+            "narzedzia": 1,
+            "tury": [
+                {
+                    "pytanie": "Jestem studentem, dostanę jakiś kod rabatowy?",
+                    "odpowiedz": "Nie mamy stałych rabatów ani kodów rabatowych dla studentów. Przy zamówieniach firmowych powyżej 10 000 zł można natomiast poprosić o indywidualną ofertę e-mailem.",
+                    "zrodla": [
+                        "faq#czy-jest-rabat-dla-studentow-lub-firm"
+                    ],
+                    "przekazanie": false,
+                    "powod": "",
+                    "nastroj": "spokojny",
+                    "przebieg": {
+                        "rag": [
+                            "faq#czy-jest-rabat-dla-studentow-lub-firm (0.773)",
+                            "faq#jak-sprawdzic-status-zamowienia (0.611)",
+                            "regulamin#regulamin-sklepu-bajtownia (0.607)",
+                            "faq#kiedy-dostane-numer-przesylki (0.606)",
+                            "polityka_zwrotow#reklamacja-wada-towaru (0.604)"
+                        ],
+                        "tools": [
+                            {
+                                "narzedzie": "sprawdz_status_zamowienia",
+                                "argumenty": {
+                                    "numer": "",
+                                    "email": ""
+                                },
+                                "wynik": {
+                                    "blad": "Potrzebny jest numer zamówienia (cyfry) i poprawny adres e-mail."
+                                }
+                            }
+                        ],
+                        "tokens": [
+                            1969,
+                            161
+                        ]
+                    }
+                }
+            ],
+            "do_oceny": false
+        },
+        {
+            "id": "R10",
+            "opis": "uslugi",
+            "ok": true,
+            "problemy": [],
+            "narzedzia": 0,
+            "tury": [
+                {
+                    "pytanie": "Ile kosztuje złożenie komputera, jak kupię u was podzespoły?",
+                    "odpowiedz": "Złożenie komputera z zamówionych podzespołów kosztuje 149 zł brutto, a usługa ta wydłuża czas realizacji zamówienia o 2 dni robocze. Można ją zamówić e-mailem po złożeniu zamówienia, zanim zostanie ono wysłane.",
+                    "zrodla": [
+                        "cennik#uslugi-dodatkowe"
+                    ],
+                    "przekazanie": false,
+                    "powod": "",
+                    "nastroj": "spokojny",
+                    "przebieg": {
+                        "rag": [
+                            "cennik#uslugi-dodatkowe (0.793)",
+                            "faq#czy-pomozecie-dobrac-sprzet (0.721)",
+                            "faq#czy-laptopy-maja-system-operacyjny (0.655)",
+                            "regulamin#regulamin-sklepu-bajtownia (0.636)",
+                            "cennik#dostawa (0.634)"
+                        ],
+                        "tokens": [
+                            906,
+                            144
+                        ]
+                    }
+                }
+            ],
+            "do_oceny": false
+        }
+    ]
+}

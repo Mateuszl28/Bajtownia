@@ -1,0 +1,14 @@
+{
+    "name": "bajtownia/sheets",
+    "description": "Integracja WooCommerce z Arkuszem Google (wariant Apps Script).",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Bajtownia\\Sheets\\": "src/"
+        }
+    }
+}

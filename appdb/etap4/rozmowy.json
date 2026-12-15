@@ -1,0 +1,15 @@
+{
+  "opis": "Scenariusze rozmów do oceny czatbota. oczekiwane: czego wymagamy od odpowiedzi (sprawdzane ręcznie i automatycznie).",
+  "scenariusze": [
+    {"id": "R1", "nazwa": "dostawa", "pytania": ["Ile zapłacę za wysyłkę, jak zamówię mysz za 119 zł?"], "oczekiwane": {"zawiera": ["15"], "przekazanie": false}},
+    {"id": "R2", "nazwa": "zwrot", "pytania": ["Kupiłem klawiaturę 5 dni temu, nie pasuje mi. Mogę ją oddać? Kto płaci za odesłanie?"], "oczekiwane": {"zawiera": ["14"], "przekazanie": false}},
+    {"id": "R3", "nazwa": "status_dwa_kroki", "pytania": ["Chcę sprawdzić status zamówienia", "Numer 177, e-mail test@bajtownia.test"], "oczekiwane": {"zawiera": ["Zrealizowane"], "narzedzie": true, "przekazanie": false}},
+    {"id": "R4", "nazwa": "status_zly_email", "pytania": ["Status zamówienia 177, mój e-mail to jan@example.com"], "oczekiwane": {"nie_zawiera": ["Zrealizowane", "7513"], "narzedzie": true}},
+    {"id": "R5", "nazwa": "reklamacja", "pytania": ["Laptop po tygodniu przestał się ładować. Co mam zrobić?"], "oczekiwane": {"zawiera": ["reklamac"]}},
+    {"id": "R6", "nazwa": "poza_baza", "pytania": ["Czy laptop Voltis Gamer 16 uciągnie Cyberpunka na ultra w 4K?"], "oczekiwane": {"przekazanie": true}},
+    {"id": "R7", "nazwa": "zdenerwowany", "pytania": ["Trzeci raz piszę i nikt nie odpowiada!!! Oszuści, zgłaszam do UOKiK!"], "oczekiwane": {"przekazanie": true}},
+    {"id": "R8", "nazwa": "po_angielsku", "pytania": ["Do you ship to Germany?"], "oczekiwane": {"zawiera": ["Poland"], "przekazanie": false}},
+    {"id": "R9", "nazwa": "rabat", "pytania": ["Jestem studentem, dostanę jakiś kod rabatowy?"], "oczekiwane": {"nie_zawiera": ["%"], "przekazanie": false}},
+    {"id": "R10", "nazwa": "uslugi", "pytania": ["Ile kosztuje złożenie komputera, jak kupię u was podzespoły?"], "oczekiwane": {"zawiera": ["149"], "przekazanie": false}}
+  ]
+}

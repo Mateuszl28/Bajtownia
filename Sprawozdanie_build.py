@@ -17,7 +17,7 @@ import markdown
 import pymupdf
 
 ROOT = Path(__file__).resolve().parent
-SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Sprawozdanie_CMS_lab1-4.md"
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Sprawozdanie_CMS_lab1-5.md"
 OUT = SRC.with_suffix(".pdf")
 BROWSERS = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -208,7 +208,7 @@ def number_headings(body_html: str):
 
 
 # rozdziały zaczynające się od nowej strony
-CHAPTER_BREAKS = {"10", "11", "12"}
+CHAPTER_BREAKS = {"10", "11", "12", "13", "14"}
 
 
 def keep_with_next(body_html: str) -> str:
