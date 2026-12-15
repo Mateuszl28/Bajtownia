@@ -5,6 +5,7 @@ Sklep internetowy ze sprzętem i akcesoriami komputerowymi: autorski motyw WordP
 | Katalog | Zawartość |
 |---|---|
 | `Sprawozdanie_CMS_lab1-2.pdf` | wspólne sprawozdanie z zajęć 1 i 2 |
+| `lab3/Sprawozdanie_lab3.pdf` | sprawozdanie z zajęć 3 |
 | `lab1/`, `lab2/`, … | osobny folder na każde zajęcia: zrzuty, makiety i `kod/`, czyli stan motywu i pluginów po tych zajęciach |
 | `themes/bajtownia/` | aktualna wersja motywu, używana przez stronę (PHP, CSS, JS) |
 | `plugins/bajtownia-sheets/` | aktualna wersja integracji z Arkuszami Google (szkielet) |
@@ -38,13 +39,15 @@ Pracujemy w `themes/` i `plugins/`. Kopii w `labN/kod/` nie edytujemy.
 4. Zainstaluj pluginy i włącz motyw:
 
    ```bash
-   wp plugin install query-monitor advanced-custom-fields --activate
+   wp plugin install query-monitor secure-custom-fields --activate
    wp plugin install woocommerce
    wp theme activate bajtownia
    wp plugin activate bajtownia-sheets bajtownia-ai
    ```
 
-Treści (strony, menu) są w bazie danych, więc nie przenoszą się przez Git.
+Treści (strony, menu, opinie) są w bazie danych, więc nie przenoszą się przez Git. Grupy pól są w `themes/bajtownia/acf-json/`: po `git pull` wejdź w *SCF → Field Groups* i zsynchronizuj grupy oznaczone „Sync available”.
+
+Bloki wymagają wtyczki Secure Custom Fields (albo ACF PRO). Darmowe Advanced Custom Fields ich nie obsługuje.
 
 ## Zasady
 
